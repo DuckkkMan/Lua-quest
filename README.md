@@ -1,62 +1,38 @@
-# Lua
+# Lua Quest
 
-Curso interativo em português para aprender programação com Lua e dar os primeiros passos em Roblox Luau.
+Curso interativo em português para aprender **Lua** e avançar para **Roblox Luau**, com teoria separada da prática e um caminho de progresso por unidades.
 
 ## Como executar
-Abra `index.html` em um navegador moderno. O curso não exige instalação nem servidor.
+Abra `index.html` em um navegador moderno. Não exige instalação nem servidor.
 
 ## Arquivos
-- `index.html`: estrutura e telas.
-- `style.css`: tema escuro, layout responsivo, componentes e preferências visuais.
-- `script.js`: conteúdo das aulas, exercícios, progresso e recursos interativos.
+- `index.html`: estrutura das telas.
+- `style.css`: tema escuro, caminho de unidades, componentes e layout responsivo.
+- `script.js`: conteúdo, atividades, progresso e interações.
 
-## Organização do curso
-Cada etapa tem duas partes separadas:
-1. **Aprender:** explicações, exemplos e comentários sobre o código.
-2. **Atividades:** quatro desafios por etapa, misturando interpretação, previsão de resultado, correção e missões práticas.
+## Estrutura do curso
+O curso é dividido em três partes:
+1. **Fundamentos de Lua:** sintaxe, dados, operadores, decisões, loops, funções, tabelas, módulos e depuração.
+2. **Roblox Luau:** objetos, propriedades, eventos, scripts, interfaces, RemoteEvents, vetores e validação no servidor.
+3. **Projetos:** aplicação dos conceitos em sistemas de jogo.
 
-O curso tem 16 etapas e 64 atividades. A próxima etapa é liberada após concluir as atividades da etapa atual.
-
-## Conteúdo
-1. Conhecendo a programação
-2. Comentários
-3. Variáveis
-4. Tipos de dados
-5. Operações matemáticas
-6. Juntando textos
-7. Comparações
-8. Tomando decisões: if e else
-9. Operadores lógicos
-10. Repetições: while e repeat
-11. Repetição: for
-12. Funções
-13. Tabelas
-14. Percorrendo tabelas
-15. nil e escopo
-16. Primeiros passos no Roblox Luau
-
-## Editor de atividades
-- Fecha automaticamente `()`, `[]`, `{}`, aspas simples, aspas duplas e crases.
-- Tab insere indentação; Shift + Tab remove indentação.
-- Enter mantém a indentação e adiciona recuo após `then`, `do` e `function`.
-- Pula um caractere de fechamento que já foi inserido automaticamente.
-- Espaços e indentação diferentes não fazem uma resposta de código correta ser rejeitada.
-- Respostas de texto aceitam pequenas diferenças de acentuação e erros simples de digitação.
+Cada etapa tem uma parte de **Aprender**, com explicações e exemplos, e outra de **Praticar**, com atividades e dicas.
 
 ## Recursos
-- Caminho visual com etapas bloqueadas e concluídas.
-- Pesquisa de etapas.
-- Revisão aleatória de etapas já concluídas.
-- Favoritar etapas e guardar anotações por aula.
-- Preferências de cor de destaque, tamanho do texto e animações.
-- Progresso e preferências salvos no navegador.
-- Atalhos: `Ctrl + Enter` para conferir, `Alt + H` para dica e `Esc` para voltar/fechar opções.
+- Caminho visual agrupado por unidades.
+- Etapas bloqueadas, disponíveis e concluídas.
+- Progresso salvo no navegador.
+- Pesquisa, revisão, favoritos e anotações.
+- Preferências de cor, tamanho do texto e animações.
+- Editor com fechamento automático de parênteses, colchetes, chaves e aspas.
+- Indentação com Tab / Shift + Tab e Enter inteligente.
+- Atalhos: `Ctrl + Enter` para conferir, `Alt + H` para dica e `Esc` para voltar.
 
-## Limitação do avaliador
-As atividades verificam respostas com alternativas cadastradas. O site ainda não executa código Lua livremente nem reconhece todas as soluções equivalentes. Respostas de código precisam manter a lógica e os símbolos corretos.
+## Sobre a correção
+As atividades usam respostas e alternativas cadastradas. O curso não executa código Lua livremente e ainda não reconhece todas as soluções equivalentes. Em exercícios de código, siga o objetivo e a estrutura solicitados.
 
 ## Privacidade
-O progresso, as preferências, os favoritos e as anotações são armazenados localmente no navegador por meio de `localStorage`. Não há conta nem envio desses dados para um servidor.
+Progresso, preferências, favoritos e anotações ficam no armazenamento local do navegador (`localStorage`). Não há conta nem envio desses dados para um servidor.
 
 ## Licença
 Consulte `LICENSE`.
