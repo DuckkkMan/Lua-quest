@@ -1,26 +1,23 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111214">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111214"><meta name="description" content="Aprenda programação com Lua passo a passo, com explicações, exemplos e atividades práticas.">
 <title>Lua — Aprenda programação</title>
-<link rel="stylesheet" href="style.css">
-<script src="script.js" defer></script>
+<link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
 </head>
 <body>
 <header class="topbar">
   <a class="brand" href="#" data-action="home"><span class="brand-mark">λ</span><span>lua<span class="brand-dot">.</span></span></a>
   <div class="top-progress"><span id="top-progress-label">0% concluído</span><div class="top-track"><span id="top-progress-fill"></span></div></div>
-  <button class="reset-button" data-action="reset">Reiniciar</button>
+  <button class="reset-button" data-action="reset">Reiniciar progresso</button>
 </header>
 <main class="app">
   <section id="path-view" class="path-view">
-    <div class="path-heading"><p class="eyebrow">SEU CAMINHO</p><h1>Aprenda Lua,<br><span>passo a passo.</span></h1><p>Primeiro entenda. Depois pratique. Avance pelo caminho completando cada etapa.</p></div>
+    <div class="path-heading"><p class="eyebrow">SEU CAMINHO</p><h1>Aprenda Lua,<br><span>passo a passo.</span></h1><p>Estude a teoria, pratique com desafios e avance no seu ritmo. Cada etapa libera a próxima.</p></div>
     <div id="path" class="path" aria-label="Caminho de aprendizado"></div>
     <footer class="footer">Um curso independente para aprender lógica e programação com Lua.</footer>
   </section>
-
   <section id="learn-view" class="content-view" hidden>
     <button class="back-button" data-action="path">← Voltar ao caminho</button>
     <div class="unit-meta"><span id="learn-number">ETAPA 01</span><span>APRENDER</span></div>
@@ -28,21 +25,15 @@
     <article id="learn-content" class="lesson-content"></article>
     <div class="learn-bottom"><p>Leia os exemplos com calma. A prática fica em uma etapa separada.</p><button class="primary-button" data-action="to-activities">Entendi, começar atividades <span>→</span></button></div>
   </section>
-
   <section id="activity-view" class="content-view" hidden>
     <button class="back-button" data-action="back-learn">← Voltar ao conteúdo</button>
     <div class="activity-top"><div><div class="unit-meta"><span id="activity-unit">ETAPA 01</span><span>PRÁTICA</span></div><h1 id="activity-title"></h1></div><div class="activity-counter" id="activity-counter">1 / 3</div></div>
     <div class="activity-progress"><span id="activity-progress-fill"></span></div>
-    <div class="task-card">
-      <div class="task-type" id="task-type">DESAFIO</div>
-      <h2 id="task-prompt"></h2>
-      <p id="task-context" class="task-context"></p>
-      <label for="answer-code" id="answer-label">SUA RESPOSTA</label>
-      <textarea id="answer-code" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Escreva sua resposta..."></textarea>
-      <div class="task-actions"><button class="text-button" data-action="hint">Ver dica</button><button class="primary-button" data-action="check">Conferir</button></div>
+    <div class="task-card"><div class="task-type" id="task-type">DESAFIO</div><h2 id="task-prompt"></h2><p id="task-context" class="task-context"></p>
+      <label for="answer-code" id="answer-label">SUA RESPOSTA</label><textarea id="answer-code" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Escreva sua resposta..."></textarea>
+      <div class="task-actions"><button class="text-button" data-action="hint">Ver dica <kbd>Alt + H</kbd></button><button class="primary-button" data-action="check">Conferir <kbd>Ctrl + Enter</kbd></button></div>
       <div id="hint-box" class="hint-box" hidden></div><div id="feedback" class="feedback" hidden></div>
-      <button id="solution-button" class="solution-button" data-action="solution" hidden>Ver explicação da resposta</button>
-      <pre id="solution-box" class="solution-box" hidden></pre>
+      <button id="solution-button" class="solution-button" data-action="solution" hidden>Ver explicação da resposta</button><pre id="solution-box" class="solution-box" hidden></pre>
       <button id="continue-button" class="primary-button continue-button" data-action="next-task" hidden>Continuar →</button>
     </div>
   </section>
