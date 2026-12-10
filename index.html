@@ -1,34 +1,51 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f5ef">
-<title>Lua — Aprenda programação do zero</title><link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111214">
+<title>Lua — Aprenda programação</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
-<body><div class="layout">
-<aside class="sidebar">
-<a class="brand" href="#" data-action="home"><span class="brand-symbol">λ</span><span>lua<span class="brand-dot">.</span></span></a>
-<p class="side-caption">SEU CURSO</p><nav id="lesson-nav" class="lesson-nav" aria-label="Aulas"></nav>
-<div class="sidebar-bottom"><span class="progress-label">SEU PROGRESSO</span><div class="progress-track"><span id="progress-fill"></span></div><p id="progress-text">0 de 5 aulas concluídas</p></div>
-</aside>
-<main class="main">
-<header class="topbar"><button class="mobile-brand" data-action="home">λ lua.</button><span class="top-note">UM PASSO DE CADA VEZ.</span><button class="reset-button" data-action="reset" title="Apagar progresso">Reiniciar curso</button></header>
-<section id="home-view" class="home-view">
-<div class="home-kicker">CURSO GRATUITO · INICIANTE</div><h1>Aprenda a programar.<br><span>Comece com Lua.</span></h1>
-<p class="home-description">Sem atalhos e sem decorar respostas. Você vai entender o que cada linha faz, experimentar exemplos e escrever seus primeiros códigos.</p>
-<button class="start-button" data-action="start">Começar a primeira aula <span>→</span></button>
-<div class="home-rule"></div><div class="home-details"><div><strong>05</strong><span>aulas iniciais</span></div><div><strong>Do zero</strong><span>sem conhecimento prévio</span></div><div><strong>Lua</strong><span>base para aprender Roblox depois</span></div></div>
-<div class="home-note"><span class="note-mark">i</span><p>Este é o começo do curso. A ideia é construir uma base bem explicada antes de avançar para assuntos mais difíceis.</p></div>
-</section>
-<section id="lesson-view" class="lesson-view" hidden>
-<div class="lesson-topline"><span id="lesson-number">AULA 01</span><span id="lesson-category">PRIMEIROS PASSOS</span></div>
-<div class="lesson-heading"><div><h1 id="lesson-title"></h1><p id="lesson-intro"></p></div><span id="lesson-status" class="lesson-status">NÃO CONCLUÍDA</span></div>
-<article id="lesson-content" class="lesson-content"></article>
-<section class="practice-box"><div class="practice-kicker">AGORA É SUA VEZ</div><h2 id="challenge-title">Pratique o que aprendeu</h2><p id="challenge-prompt"></p>
-<label class="editor-label" for="answer-code">SEU CÓDIGO</label><textarea id="answer-code" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Escreva seu código aqui..."></textarea>
-<div class="practice-actions"><button class="text-button" data-action="hint">Preciso de uma dica</button><button class="check-button" data-action="check">Conferir resposta</button></div>
-<div id="hint-box" class="hint-box" hidden></div><div id="feedback" class="feedback" hidden></div><button id="solution-button" class="solution-button" data-action="solution" hidden>Ver um exemplo de resposta</button><pre id="solution-box" class="solution-box" hidden></pre>
-</section>
-<div class="lesson-footer"><button class="previous-button" data-action="previous">← Aula anterior</button><button class="next-button" data-action="complete">Concluir aula e continuar →</button></div>
-</section>
-<footer class="site-footer">Lua é um projeto de aprendizado feito para estudar programação com calma.</footer>
-</main></div></body></html>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" data-action="home"><span class="brand-mark">λ</span><span>lua<span class="brand-dot">.</span></span></a>
+  <div class="top-progress"><span id="top-progress-label">0% concluído</span><div class="top-track"><span id="top-progress-fill"></span></div></div>
+  <button class="reset-button" data-action="reset">Reiniciar</button>
+</header>
+<main class="app">
+  <section id="path-view" class="path-view">
+    <div class="path-heading"><p class="eyebrow">SEU CAMINHO</p><h1>Aprenda Lua,<br><span>passo a passo.</span></h1><p>Primeiro entenda. Depois pratique. Avance pelo caminho completando cada etapa.</p></div>
+    <div id="path" class="path" aria-label="Caminho de aprendizado"></div>
+    <footer class="footer">Um curso independente para aprender lógica e programação com Lua.</footer>
+  </section>
+
+  <section id="learn-view" class="content-view" hidden>
+    <button class="back-button" data-action="path">← Voltar ao caminho</button>
+    <div class="unit-meta"><span id="learn-number">ETAPA 01</span><span>APRENDER</span></div>
+    <div class="view-heading"><h1 id="learn-title"></h1><p id="learn-intro"></p></div>
+    <article id="learn-content" class="lesson-content"></article>
+    <div class="learn-bottom"><p>Leia os exemplos com calma. A prática fica em uma etapa separada.</p><button class="primary-button" data-action="to-activities">Entendi, começar atividades <span>→</span></button></div>
+  </section>
+
+  <section id="activity-view" class="content-view" hidden>
+    <button class="back-button" data-action="back-learn">← Voltar ao conteúdo</button>
+    <div class="activity-top"><div><div class="unit-meta"><span id="activity-unit">ETAPA 01</span><span>PRÁTICA</span></div><h1 id="activity-title"></h1></div><div class="activity-counter" id="activity-counter">1 / 3</div></div>
+    <div class="activity-progress"><span id="activity-progress-fill"></span></div>
+    <div class="task-card">
+      <div class="task-type" id="task-type">DESAFIO</div>
+      <h2 id="task-prompt"></h2>
+      <p id="task-context" class="task-context"></p>
+      <label for="answer-code" id="answer-label">SUA RESPOSTA</label>
+      <textarea id="answer-code" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Escreva sua resposta..."></textarea>
+      <div class="task-actions"><button class="text-button" data-action="hint">Ver dica</button><button class="primary-button" data-action="check">Conferir</button></div>
+      <div id="hint-box" class="hint-box" hidden></div><div id="feedback" class="feedback" hidden></div>
+      <button id="solution-button" class="solution-button" data-action="solution" hidden>Ver explicação da resposta</button>
+      <pre id="solution-box" class="solution-box" hidden></pre>
+      <button id="continue-button" class="primary-button continue-button" data-action="next-task" hidden>Continuar →</button>
+    </div>
+  </section>
+</main>
+</body>
+</html>
