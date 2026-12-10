@@ -581,7 +581,7 @@ renderPath = function(){
  if(!path) return previousRenderPath();
  const groups = [];
  lessons.forEach((lesson,index)=>{
-   const groupName = lesson.category || "OUTROS";
+   const groupName = index <= 5 ? "Lua: primeiros passos" : index <= 10 ? "Lua: lógica e repetição" : index <= 14 ? "Lua: dados e organização" : index <= 20 ? "Lua: funções e ferramentas" : index <= 29 ? "Roblox Luau" : "Projeto final";
    let group = groups.find(item=>item.name===groupName);
    if(!group){group={name:groupName,items:[]};groups.push(group);}
    group.items.push({lesson,index});
