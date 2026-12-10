@@ -359,27 +359,10 @@ const advancedLessons = [
 {
  title:"Funções na prática",category:"FUNDAMENTOS",intro:"Organize seu programa em funções reutilizáveis, com parâmetros e valores de retorno.",
  sections:[
- {heading:"Por que criar funções?",text:"Uma função agrupa instruções que realizam uma tarefa. Em vez de copiar o mesmo bloco várias vezes, você define a função uma vez e chama quando precisar. Isso deixa o código mais organizado e fácil de manter.",code:'local function anunciar()
-    print("Bem-vindo!")
-end
-
-anunciar()',explain:"A definição cria a função. A chamada anunciar() executa o bloco."},
- {heading:"Parâmetros são entradas",text:"Parâmetros são nomes que recebem valores quando a função é chamada. Eles permitem que a mesma função trabalhe com dados diferentes.",code:'local function saudar(nome)
-    print("Olá, " .. nome)
-end
-
-saudar("Lia")
-saudar("Noah")',explain:"nome recebe Lia na primeira chamada e Noah na segunda."},
- {heading:"return devolve um resultado",text:"Use return quando a função precisa entregar um valor para quem a chamou. print exibe algo; return devolve um valor para o programa continuar usando.",code:'local function somar(a, b)
-    return a + b
-end
-
-local total = somar(4, 6)
-print(total)',explain:"somar(4, 6) devolve 10, que é guardado em total."},
- {heading:"Variáveis locais dentro da função",text:"Uma variável declarada com local dentro da função existe apenas naquele escopo. Prefira variáveis locais para evitar alterar dados globais sem querer.",code:'local function calcular()
-    local dobro = 8 * 2
-    return dobro
-end',explain:"dobro só pode ser acessada dentro da função calcular."}
+ {heading:"Por que criar funções?",text:"Uma função agrupa instruções que realizam uma tarefa. Em vez de copiar o mesmo bloco várias vezes, você define a função uma vez e chama quando precisar. Isso deixa o código mais organizado e fácil de manter.",code:'local function anunciar()\n    print("Bem-vindo!")\nend\n\nanunciar()',explain:"A definição cria a função. A chamada anunciar() executa o bloco."},
+ {heading:"Parâmetros são entradas",text:"Parâmetros são nomes que recebem valores quando a função é chamada. Eles permitem que a mesma função trabalhe com dados diferentes.",code:'local function saudar(nome)\n    print("Olá, " .. nome)\nend\n\nsaudar("Lia")\nsaudar("Noah")',explain:"nome recebe Lia na primeira chamada e Noah na segunda."},
+ {heading:"return devolve um resultado",text:"Use return quando a função precisa entregar um valor para quem a chamou. print exibe algo; return devolve um valor para o programa continuar usando.",code:'local function somar(a, b)\n    return a + b\nend\n\nlocal total = somar(4, 6)\nprint(total)',explain:"somar(4, 6) devolve 10, que é guardado em total."},
+ {heading:"Variáveis locais dentro da função",text:"Uma variável declarada com local dentro da função existe apenas naquele escopo. Prefira variáveis locais para evitar alterar dados globais sem querer.",code:'local function calcular()\n    local dobro = 8 * 2\n    return dobro\nend',explain:"dobro só pode ser acessada dentro da função calcular."}
  ],
  activities:[
  {type:"COMPLETE A IDEIA",prompt:"Qual palavra devolve um resultado de uma função?",context:"A função precisa entregar um valor para quem a chamou.",label:"PALAVRA-CHAVE",placeholder:"Digite a palavra...",hint:"Ela aparece antes da expressão que a função entrega.",answers:["return"],solution:"return",explain:"return encerra a execução da função e devolve um valor."},
@@ -391,20 +374,10 @@ end',explain:"dobro só pode ser acessada dentro da função calcular."}
 {
  title:"Tabelas: listas e dicionários",category:"FUNDAMENTOS",intro:"Use tabelas para guardar coleções e informações relacionadas em uma única estrutura.",
  sections:[
- {heading:"Uma tabela pode guardar vários valores",text:"Tabelas são uma das estruturas mais importantes de Lua. Elas podem funcionar como listas, registros ou mapas de chave e valor.",code:'local mochila = {"Poção", "Chave", "Mapa"}
-print(mochila[1])',explain:"A primeira posição de uma sequência em Lua é 1, não 0."},
- {heading:"Índices começam em 1",text:"Em listas sequenciais, a primeira posição é 1. Acesse um item usando o nome da tabela e o índice entre colchetes.",code:'local cores = {"Verde", "Azul", "Roxo"}
-cores[2] = "Amarelo"
-print(cores[2])',explain:"A segunda posição foi substituída por Amarelo."},
- {heading:"Chaves nomeadas",text:"Você também pode guardar propriedades com nomes. Essa forma é útil para representar entidades, configurações e dados de jogadores.",code:'local jogador = {
-    nome = "Maya",
-    nivel = 7,
-    moedas = 120
-}
-print(jogador.nome)',explain:"jogador.nome acessa o valor associado à chave nome."},
- {heading:"Adicionar e remover",text:"Atribuir a uma posição nova adiciona um item. table.insert insere em uma lista e table.remove remove um item.",code:'local itens = {"Chave", "Mapa"}
-table.insert(itens, "Poção")
-table.remove(itens, 1)',explain:"Depois das operações, a lista contém Mapa e Poção."}
+ {heading:"Uma tabela pode guardar vários valores",text:"Tabelas são uma das estruturas mais importantes de Lua. Elas podem funcionar como listas, registros ou mapas de chave e valor.",code:'local mochila = {"Poção", "Chave", "Mapa"}\nprint(mochila[1])',explain:"A primeira posição de uma sequência em Lua é 1, não 0."},
+ {heading:"Índices começam em 1",text:"Em listas sequenciais, a primeira posição é 1. Acesse um item usando o nome da tabela e o índice entre colchetes.",code:'local cores = {"Verde", "Azul", "Roxo"}\ncores[2] = "Amarelo"\nprint(cores[2])',explain:"A segunda posição foi substituída por Amarelo."},
+ {heading:"Chaves nomeadas",text:"Você também pode guardar propriedades com nomes. Essa forma é útil para representar entidades, configurações e dados de jogadores.",code:'local jogador = {\n    nome = "Maya",\n    nivel = 7,\n    moedas = 120\n}\nprint(jogador.nome)',explain:"jogador.nome acessa o valor associado à chave nome."},
+ {heading:"Adicionar e remover",text:"Atribuir a uma posição nova adiciona um item. table.insert insere em uma lista e table.remove remove um item.",code:'local itens = {"Chave", "Mapa"}\ntable.insert(itens, "Poção")\ntable.remove(itens, 1)',explain:"Depois das operações, a lista contém Mapa e Poção."}
  ],
  activities:[
  {type:"PREVEJA O RESULTADO",prompt:"Qual item será exibido?",context:'local pets = {"Gato", "Coruja", "Raposa"}\nprint(pets[3])',label:"RESULTADO",placeholder:"Digite o item...",hint:"A contagem da lista começa em 1.",answers:["raposa"],solution:"Raposa",explain:"Raposa está na terceira posição da tabela."},
@@ -416,22 +389,13 @@ table.remove(itens, 1)',explain:"Depois das operações, a lista contém Mapa e 
 {
  title:"Percorrendo tabelas",category:"FUNDAMENTOS",intro:"Percorra listas e tabelas de chave e valor com os iteradores ipairs e pairs.",
  sections:[
- {heading:"ipairs para sequências",text:"ipairs percorre os índices numéricos sequenciais de uma lista, na ordem. É uma boa escolha quando você quer visitar os itens de uma mochila, lista ou fila.",code:'local frutas = {"Maçã", "Pera", "Uva"}
-for indice, fruta in ipairs(frutas) do
-    print(indice, fruta)
-end',explain:"A cada repetição, indice recebe a posição e fruta recebe o item."},
- {heading:"pairs para chaves e valores",text:"pairs percorre os pares de chave e valor de uma tabela. A ordem de iteração não deve ser usada como garantia de ordenação.",code:'local perfil = {nome = "Iris", nivel = 4}
-for chave, valor in pairs(perfil) do
-    print(chave, valor)
-end',explain:"Cada volta fornece uma chave e o valor associado."},
- {heading:"Escolha o iterador certo",text:"Use ipairs para uma lista sequencial. Use pairs quando precisa visitar campos nomeados ou chaves variadas. Não dependa de uma ordem específica com pairs.",code:'local dados = {nome = "Leo", moedas = 30}
-for chave, valor in pairs(dados) do
-    print(chave .. ": " .. tostring(valor))
-end',explain:"tostring permite transformar valores numéricos em texto antes da concatenação."}
+ {heading:"ipairs para sequências",text:"ipairs percorre os índices numéricos sequenciais de uma lista, na ordem. É uma boa escolha quando você quer visitar os itens de uma mochila, lista ou fila.",code:'local frutas = {"Maçã", "Pera", "Uva"}\nfor indice, fruta in ipairs(frutas) do\n    print(indice, fruta)\nend',explain:"A cada repetição, indice recebe a posição e fruta recebe o item."},
+ {heading:"pairs para chaves e valores",text:"pairs percorre os pares de chave e valor de uma tabela. A ordem de iteração não deve ser usada como garantia de ordenação.",code:'local perfil = {nome = "Iris", nivel = 4}\nfor chave, valor in pairs(perfil) do\n    print(chave, valor)\nend',explain:"Cada volta fornece uma chave e o valor associado."},
+ {heading:"Escolha o iterador certo",text:"Use ipairs para uma lista sequencial. Use pairs quando precisa visitar campos nomeados ou chaves variadas. Não dependa de uma ordem específica com pairs.",code:'local dados = {nome = "Leo", moedas = 30}\nfor chave, valor in pairs(dados) do\n    print(chave .. ": " .. tostring(valor))\nend',explain:"tostring permite transformar valores numéricos em texto antes da concatenação."}
  ],
  activities:[
- {type:"ESCOLHA O ITERADOR",prompt:"Qual iterador é mais indicado para percorrer uma lista sequencial?",context:"Exemplo: local itens = {"A", "B", "C"}",label:"ITERADOR",placeholder:"Digite o nome...",hint:"Ele percorre índices numéricos sequenciais.",answers:["ipairs"],solution:"ipairs",explain:"ipairs percorre a sequência numérica a partir do índice 1."},
- {type:"ESCOLHA O ITERADOR",prompt:"Qual iterador permite percorrer chaves nomeadas sem depender da ordem?",context:"Exemplo: local perfil = {nome = "Lia", nivel = 2}",label:"ITERADOR",placeholder:"Digite o nome...",hint:"Ele percorre pares de chave e valor.",answers:["pairs"],solution:"pairs",explain:"pairs visita os pares de chave e valor da tabela."},
+ {type:"ESCOLHA O ITERADOR",prompt:"Qual iterador é mais indicado para percorrer uma lista sequencial?",context:'Exemplo: local itens = {"A", "B", "C"}',label:"ITERADOR",placeholder:"Digite o nome...",hint:"Ele percorre índices numéricos sequenciais.",answers:["ipairs"],solution:"ipairs",explain:"ipairs percorre a sequência numérica a partir do índice 1."},
+ {type:"ESCOLHA O ITERADOR",prompt:"Qual iterador permite percorrer chaves nomeadas sem depender da ordem?",context:'Exemplo: local perfil = {nome = "Lia", nivel = 2}',label:"ITERADOR",placeholder:"Digite o nome...",hint:"Ele percorre pares de chave e valor.",answers:["pairs"],solution:"pairs",explain:"pairs visita os pares de chave e valor da tabela."},
  {type:"ESCREVA CÓDIGO",prompt:"Percorra a tabela nomes com ipairs e mostre cada nome usando print.",context:'Considere local nomes = {"Ana", "Beto"}',label:"CÓDIGO LUA",placeholder:"Escreva o loop...",hint:"Use for indice, nome in ipairs(nomes) do.",answers:["for indice, nome in ipairs(nomes) do\n    print(nome)\nend"],solution:"for indice, nome in ipairs(nomes) do\n    print(nome)\nend",explain:"O loop visita cada item e print mostra o nome."},
  {type:"ENTENDA O CÓDIGO",prompt:"O que pairs fornece em cada repetição?",context:"for chave, valor in pairs(config) do",label:"RESPOSTA",placeholder:"Explique...",hint:"Observe os dois nomes antes de in.",answers:["uma chave e seu valor","chave e valor","um par de chave e valor"],solution:"Uma chave e seu valor.",explain:"O primeiro resultado é a chave; o segundo é o valor associado."}
  ]
@@ -439,24 +403,9 @@ end',explain:"tostring permite transformar valores numéricos em texto antes da 
 {
  title:"Módulos e require",category:"FUNDAMENTOS",intro:"Separe configurações e funções em ModuleScripts e reutilize código com require.",
  sections:[
- {heading:"Por que dividir o código?",text:"Quando um projeto cresce, deixar tudo em um único Script dificulta encontrar e corrigir problemas. Módulos permitem separar responsabilidades e reaproveitar funções ou configurações.",code:'-- ModuleScript: Config
-local Config = {
-    MaxPlayers = 8,
-    StartingCoins = 100
-}
-
-return Config',explain:"O módulo retorna uma tabela com configurações."},
- {heading:"require carrega o módulo",text:"No Roblox, require recebe a referência de um ModuleScript e devolve o valor retornado por ele. Normalmente você guarda esse resultado em uma variável local.",code:'local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local Config = require(ReplicatedStorage:WaitForChild("Config"))
-print(Config.StartingCoins)',explain:"WaitForChild aguarda o objeto chamado Config aparecer como filho."},
- {heading:"Um módulo, uma responsabilidade",text:"Mantenha cada módulo focado. Um módulo pode guardar dados de itens; outro pode calcular recompensas; outro pode cuidar de configurações. Isso facilita testar e atualizar cada parte.",code:'-- ModuleScript: MathUtils
-local MathUtils = {}
-
-function MathUtils.double(value)
-    return value * 2
-end
-
-return MathUtils',explain:"A tabela MathUtils recebe uma função e é devolvida pelo módulo."}
+ {heading:"Por que dividir o código?",text:"Quando um projeto cresce, deixar tudo em um único Script dificulta encontrar e corrigir problemas. Módulos permitem separar responsabilidades e reaproveitar funções ou configurações.",code:'-- ModuleScript: Config\nlocal Config = {\n    MaxPlayers = 8,\n    StartingCoins = 100\n}\n\nreturn Config',explain:"O módulo retorna uma tabela com configurações."},
+ {heading:"require carrega o módulo",text:"No Roblox, require recebe a referência de um ModuleScript e devolve o valor retornado por ele. Normalmente você guarda esse resultado em uma variável local.",code:'local ReplicatedStorage = game:GetService("ReplicatedStorage")\nlocal Config = require(ReplicatedStorage:WaitForChild("Config"))\nprint(Config.StartingCoins)',explain:"WaitForChild aguarda o objeto chamado Config aparecer como filho."},
+ {heading:"Um módulo, uma responsabilidade",text:"Mantenha cada módulo focado. Um módulo pode guardar dados de itens; outro pode calcular recompensas; outro pode cuidar de configurações. Isso facilita testar e atualizar cada parte.",code:'-- ModuleScript: MathUtils\nlocal MathUtils = {}\n\nfunction MathUtils.double(value)\n    return value * 2\nend\n\nreturn MathUtils',explain:"A tabela MathUtils recebe uma função e é devolvida pelo módulo."}
  ],
  activities:[
  {type:"COMPLETE A IDEIA",prompt:"Qual função carrega o valor retornado por um ModuleScript?",context:"A chamada recebe a referência do módulo.",label:"FUNÇÃO",placeholder:"Digite a função...",hint:"É uma palavra-chave/função usada para importar o módulo.",answers:["require"],solution:"require",explain:"require executa/carrega o ModuleScript e devolve o que ele retorna."},
@@ -468,26 +417,14 @@ return MathUtils',explain:"A tabela MathUtils recebe uma função e é devolvida
 {
  title:"Depuração e erros",category:"FUNDAMENTOS",intro:"Aprenda a ler mensagens de erro, investigar valores e corrigir problemas com método.",
  sections:[
- {heading:"Erro de sintaxe",text:"Erros de sintaxe acontecem quando o código não segue a gramática da linguagem, como esquecer um end ou fechar parênteses. O interpretador aponta uma localização aproximada para ajudar a investigar.",code:'if moedas >= 10 then
-    print("Pode comprar")
-end',explain:"O end fecha o bloco iniciado por if."},
- {heading:"Erro em tempo de execução",text:"Um programa pode estar escrito corretamente e ainda falhar durante a execução, por exemplo ao tentar acessar uma propriedade de nil. Leia a mensagem e identifique qual valor não era o esperado.",code:'local jogador = nil
--- jogador.Name causaria um erro
-if jogador then
-    print(jogador.Name)
-end',explain:"A verificação impede acessar Name quando jogador não existe."},
- {heading:"Use print para investigar",text:"Durante o desenvolvimento, print ajuda a observar valores e confirmar se uma parte do código foi alcançada. Mensagens claras tornam a investigação mais rápida.",code:'print("Moedas antes:", moedas)
-moedas = moedas + 10
-print("Moedas depois:", moedas)',explain:"As duas mensagens ajudam a comparar o valor antes e depois da alteração."},
+ {heading:"Erro de sintaxe",text:"Erros de sintaxe acontecem quando o código não segue a gramática da linguagem, como esquecer um end ou fechar parênteses. O interpretador aponta uma localização aproximada para ajudar a investigar.",code:'if moedas >= 10 then\n    print("Pode comprar")\nend',explain:"O end fecha o bloco iniciado por if."},
+ {heading:"Erro em tempo de execução",text:"Um programa pode estar escrito corretamente e ainda falhar durante a execução, por exemplo ao tentar acessar uma propriedade de nil. Leia a mensagem e identifique qual valor não era o esperado.",code:'local jogador = nil\n-- jogador.Name causaria um erro\nif jogador then\n    print(jogador.Name)\nend',explain:"A verificação impede acessar Name quando jogador não existe."},
+ {heading:"Use print para investigar",text:"Durante o desenvolvimento, print ajuda a observar valores e confirmar se uma parte do código foi alcançada. Mensagens claras tornam a investigação mais rápida.",code:'print("Moedas antes:", moedas)\nmoedas = moedas + 10\nprint("Moedas depois:", moedas)',explain:"As duas mensagens ajudam a comparar o valor antes e depois da alteração."},
  {heading:"Corrija uma coisa por vez",text:"Reproduza o problema, leia a mensagem, localize a linha, confira os valores envolvidos e faça uma mudança pequena. Depois teste novamente. Evite alterar várias partes ao mesmo tempo."}
  ],
  activities:[
- {type:"IDENTIFIQUE O ERRO",prompt:"Qual palavra fecha um bloco iniciado por if?",context:'if ativo then
-    print("Ligado")
-___',label:"PALAVRA-CHAVE",placeholder:"Digite a palavra...",hint:"Ela também fecha blocos de função e loops.",answers:["end"],solution:"end",explain:"end fecha estruturas como if, function, for, while e do."},
- {type:"PREVEJA O RESULTADO",prompt:"O que será exibido?",context:'local moedas = 5
-moedas = moedas + 2
-print(moedas)',label:"RESULTADO",placeholder:"Digite o número...",hint:"A variável recebe mais 2.",answers:["7"],solution:"7",explain:"5 + 2 resulta em 7."},
+ {type:"IDENTIFIQUE O ERRO",prompt:"Qual palavra fecha um bloco iniciado por if?",context:'if ativo then\n    print("Ligado")\n___',label:"PALAVRA-CHAVE",placeholder:"Digite a palavra...",hint:"Ela também fecha blocos de função e loops.",answers:["end"],solution:"end",explain:"end fecha estruturas como if, function, for, while e do."},
+ {type:"PREVEJA O RESULTADO",prompt:"O que será exibido?",context:'local moedas = 5\nmoedas = moedas + 2\nprint(moedas)',label:"RESULTADO",placeholder:"Digite o número...",hint:"A variável recebe mais 2.",answers:["7"],solution:"7",explain:"5 + 2 resulta em 7."},
  {type:"CORRIJA O CÓDIGO",prompt:"Corrija a chamada para mostrar o valor da variável pontos.",context:"local pontos = 20\nprint(pontos",label:"CÓDIGO CORRIGIDO",placeholder:"Escreva as duas linhas...",hint:"A chamada print precisa fechar os parênteses.",answers:["local pontos = 20\nprint(pontos)"],solution:"local pontos = 20\nprint(pontos)",explain:"Faltava o parêntese de fechamento."},
  {type:"ENTENDA A DEPURAÇÃO",prompt:"Qual é uma boa primeira atitude ao investigar um erro?",context:"O programa parou e o Output mostra uma mensagem.",label:"RESPOSTA",placeholder:"Digite sua resposta...",hint:"Comece lendo a mensagem e procurando a linha indicada.",answers:["ler a mensagem de erro","ler o erro","analisar a mensagem de erro"],solution:"Ler a mensagem de erro.",explain:"A mensagem costuma indicar o tipo do problema e uma localização para começar a investigação."}
  ]
@@ -495,33 +432,23 @@ print(moedas)',label:"RESULTADO",placeholder:"Digite o número...",hint:"A vari�
 {
  title:"Roblox: objetos e hierarquia",category:"ROBLOX LUAU",intro:"Entenda como objetos ficam organizados no Explorer e como scripts encontram instâncias.",
  sections:[
- {heading:"Tudo é uma Instance",text:"No Roblox, Parts, Models, Folders, Scripts e muitos outros objetos são instâncias. Cada instância tem uma classe, um nome, propriedades e pode ter filhos.",code:'local Workspace = game:GetService("Workspace")
-local parte = Workspace:WaitForChild("Part")
-print(parte.ClassName)',explain:"ClassName informa a classe do objeto encontrado."},
- {heading:"A hierarquia importa",text:"O caminho de um objeto depende de onde ele está no Explorer. Se uma Part estiver dentro de um Model, primeiro encontre o Model e depois a Part.",code:'local modelo = Workspace:WaitForChild("MeuModelo")
-local parte = modelo:WaitForChild("Parte")',explain:"WaitForChild procura um filho direto com o nome informado."},
- {heading:"FindFirstChild e WaitForChild",text:"FindFirstChild procura e retorna o filho se ele já existir; caso contrário, pode retornar nil. WaitForChild aguarda o filho aparecer, com opção de timeout. Escolha conforme o fluxo do script.",code:'local objeto = script.Parent:FindFirstChild("Config")
-if objeto then
-    print("Encontrado")
-end',explain:"A verificação evita usar o resultado quando FindFirstChild não encontrou nada."}
+ {heading:"Tudo é uma Instance",text:"No Roblox, Parts, Models, Folders, Scripts e muitos outros objetos são instâncias. Cada instância tem uma classe, um nome, propriedades e pode ter filhos.",code:'local Workspace = game:GetService("Workspace")\nlocal parte = Workspace:WaitForChild("Part")\nprint(parte.ClassName)',explain:"ClassName informa a classe do objeto encontrado."},
+ {heading:"A hierarquia importa",text:"O caminho de um objeto depende de onde ele está no Explorer. Se uma Part estiver dentro de um Model, primeiro encontre o Model e depois a Part.",code:'local modelo = Workspace:WaitForChild("MeuModelo")\nlocal parte = modelo:WaitForChild("Parte")',explain:"WaitForChild procura um filho direto com o nome informado."},
+ {heading:"FindFirstChild e WaitForChild",text:"FindFirstChild procura e retorna o filho se ele já existir; caso contrário, pode retornar nil. WaitForChild aguarda o filho aparecer, com opção de timeout. Escolha conforme o fluxo do script.",code:'local objeto = script.Parent:FindFirstChild("Config")\nif objeto then\n    print("Encontrado")\nend',explain:"A verificação evita usar o resultado quando FindFirstChild não encontrou nada."}
  ],
  activities:[
  {type:"COMPLETE A IDEIA",prompt:"Qual propriedade informa a classe de uma instância?",context:"Exemplo: parte.ClassName",label:"PROPRIEDADE",placeholder:"Digite o nome...",hint:"Ela informa se o objeto é Part, Model, Folder etc.",answers:["classname"],solution:"ClassName",explain:"ClassName retorna a classe da instância."},
  {type:"ESCREVA CÓDIGO",prompt:"Obtenha o serviço Workspace e procure um filho chamado Mapa usando WaitForChild.",context:"Guarde o resultado em uma variável chamada mapa.",label:"CÓDIGO LUAU",placeholder:"Escreva as linhas...",hint:'Use Workspace:WaitForChild("Mapa").',answers:['local Workspace = game:GetService("Workspace")\nlocal mapa = Workspace:WaitForChild("Mapa")'],solution:'local Workspace = game:GetService("Workspace")\nlocal mapa = Workspace:WaitForChild("Mapa")',explain:"A primeira linha obtém o serviço e a segunda aguarda o filho Mapa."},
  {type:"COMPARE AS FUNÇÕES",prompt:"Qual método pode retornar nil imediatamente se o filho não existir?",context:"Considere a busca por um filho chamado Porta.",label:"MÉTODO",placeholder:"Digite o método...",hint:"O nome começa com Find.",answers:["findfirstchild"],solution:"FindFirstChild",explain:"FindFirstChild não aguarda o objeto aparecer."},
- {type:"ENTENDA A HIERARQUIA",prompt:"Se uma Part está dentro de um Model, qual objeto deve ser usado para procurar essa Part como filho direto?",context:"modelo:WaitForChild("Parte")",label:"RESPOSTA",placeholder:"Digite o objeto...",hint:"É o contêiner que aparece antes de :WaitForChild.",answers:["model","modelo"],solution:"O Model.",explain:"A busca é feita nos filhos diretos do objeto chamado modelo."}
+ {type:"ENTENDA A HIERARQUIA",prompt:"Se uma Part está dentro de um Model, qual objeto deve ser usado para procurar essa Part como filho direto?",context:'modelo:WaitForChild("Parte")',label:"RESPOSTA",placeholder:"Digite o objeto...",hint:"É o contêiner que aparece antes de :WaitForChild.",answers:["model","modelo"],solution:"O Model.",explain:"A busca é feita nos filhos diretos do objeto chamado modelo."}
  ]
 },
 {
  title:"Roblox: propriedades e métodos",category:"ROBLOX LUAU",intro:"Leia e altere propriedades de objetos e entenda a diferença entre propriedade e método.",
  sections:[
- {heading:"Propriedades guardam características",text:"Uma propriedade descreve o estado de uma instância. Uma Part, por exemplo, tem propriedades como Name, Anchored, CanCollide, Transparency e Position.",code:'local parte = workspace:WaitForChild("Plataforma")
-parte.Anchored = true
-parte.Transparency = 0.25',explain:"O script altera duas propriedades da plataforma."},
- {heading:"Métodos executam ações",text:"Métodos são funções associadas a um objeto e costumam ser chamados com dois-pontos. Por exemplo, Destroy() remove uma instância do jogo.",code:'local copia = parte:Clone()
-copia.Parent = workspace',explain:"Clone cria uma cópia; Parent define onde ela ficará na hierarquia."},
- {heading:"Cuidado com tipos e valores",text:"Cada propriedade espera um tipo de valor. Transparency recebe um número entre 0 e 1. Anchored recebe true ou false. Position recebe um Vector3.",code:'parte.Position = Vector3.new(0, 5, 0)
-parte.CanCollide = false',explain:"Vector3.new cria uma posição tridimensional; CanCollide desativa colisões."}
+ {heading:"Propriedades guardam características",text:"Uma propriedade descreve o estado de uma instância. Uma Part, por exemplo, tem propriedades como Name, Anchored, CanCollide, Transparency e Position.",code:'local parte = workspace:WaitForChild("Plataforma")\nparte.Anchored = true\nparte.Transparency = 0.25',explain:"O script altera duas propriedades da plataforma."},
+ {heading:"Métodos executam ações",text:"Métodos são funções associadas a um objeto e costumam ser chamados com dois-pontos. Por exemplo, Destroy() remove uma instância do jogo.",code:'local copia = parte:Clone()\ncopia.Parent = workspace',explain:"Clone cria uma cópia; Parent define onde ela ficará na hierarquia."},
+ {heading:"Cuidado com tipos e valores",text:"Cada propriedade espera um tipo de valor. Transparency recebe um número entre 0 e 1. Anchored recebe true ou false. Position recebe um Vector3.",code:'parte.Position = Vector3.new(0, 5, 0)\nparte.CanCollide = false',explain:"Vector3.new cria uma posição tridimensional; CanCollide desativa colisões."}
  ],
  activities:[
  {type:"CLASSIFIQUE",prompt:"Anchored é uma propriedade ou um método?",context:"Exemplo: parte.Anchored = true",label:"RESPOSTA",placeholder:"Digite propriedade ou método...",hint:"Ela guarda um estado booleano do objeto.",answers:["propriedade"],solution:"Propriedade",explain:"Anchored é uma propriedade da BasePart."},
@@ -533,20 +460,9 @@ parte.CanCollide = false',explain:"Vector3.new cria uma posição tridimensional
 {
  title:"Roblox: eventos e conexões",category:"ROBLOX LUAU",intro:"Reaja a acontecimentos do jogo conectando funções a eventos.",
  sections:[
- {heading:"Eventos avisam que algo aconteceu",text:"Eventos permitem executar código em resposta a uma ação ou mudança. Em vez de verificar repetidamente, conecte uma função ao evento.",code:'local Players = game:GetService("Players")
-
-Players.PlayerAdded:Connect(function(player)
-    print(player.Name .. " entrou")
-end)',explain:"A função é chamada quando PlayerAdded dispara."},
- {heading:"Connect registra uma função",text:"Connect recebe uma função que será executada quando o evento acontecer. Alguns eventos passam argumentos para essa função, como o jogador que entrou.",code:'parte.Touched:Connect(function(hit)
-    print(hit.Name)
-end)',explain:"Touched passa a instância que encostou na peça como argumento hit."},
- {heading:"Desconecte quando necessário",text:"Connect retorna uma conexão. Se você precisar parar de ouvir o evento, guarde a conexão e chame Disconnect().",code:'local conexao
-conexao = parte.Touched:Connect(function(hit)
-    print(hit.Name)
-end)
-
-conexao:Disconnect()',explain:"Disconnect encerra aquela conexão específica."}
+ {heading:"Eventos avisam que algo aconteceu",text:"Eventos permitem executar código em resposta a uma ação ou mudança. Em vez de verificar repetidamente, conecte uma função ao evento.",code:'local Players = game:GetService("Players")\n\nPlayers.PlayerAdded:Connect(function(player)\n    print(player.Name .. " entrou")\nend)',explain:"A função é chamada quando PlayerAdded dispara."},
+ {heading:"Connect registra uma função",text:"Connect recebe uma função que será executada quando o evento acontecer. Alguns eventos passam argumentos para essa função, como o jogador que entrou.",code:'parte.Touched:Connect(function(hit)\n    print(hit.Name)\nend)',explain:"Touched passa a instância que encostou na peça como argumento hit."},
+ {heading:"Desconecte quando necessário",text:"Connect retorna uma conexão. Se você precisar parar de ouvir o evento, guarde a conexão e chame Disconnect().",code:'local conexao\nconexao = parte.Touched:Connect(function(hit)\n    print(hit.Name)\nend)\n\nconexao:Disconnect()',explain:"Disconnect encerra aquela conexão específica."}
  ],
  activities:[
  {type:"COMPLETE A IDEIA",prompt:"Qual método conecta uma função a um evento?",context:"Exemplo: evento:____(function() end)",label:"MÉTODO",placeholder:"Digite o método...",hint:"Começa com a letra C.",answers:["connect"],solution:"Connect",explain:"Connect registra a função que será executada quando o evento disparar."},
@@ -558,16 +474,9 @@ conexao:Disconnect()',explain:"Disconnect encerra aquela conexão específica."}
 {
  title:"Roblox: scripts e execução",category:"ROBLOX LUAU",intro:"Escolha o tipo de script correto e entenda onde cada parte do jogo deve ser executada.",
  sections:[
- {heading:"Script",text:"Um Script executa código no servidor quando colocado em locais compatíveis, como ServerScriptService. Ele é indicado para regras do jogo, estado compartilhado e validações importantes.",code:'-- ServerScriptService
-print("Executando no servidor")',explain:"O servidor é a autoridade sobre as regras e os dados importantes."},
- {heading:"LocalScript",text:"Um LocalScript executa no cliente em locais específicos, como StarterPlayerScripts e PlayerGui. É usado para interfaces, câmera e controles locais.",code:'-- LocalScript em StarterPlayerScripts
-local Players = game:GetService("Players")
-local player = Players.LocalPlayer',explain:"Players.LocalPlayer só está disponível em contexto de cliente."},
- {heading:"ModuleScript",text:"Um ModuleScript não é um Script que roda sozinho. Ele disponibiliza um valor por meio de return e é carregado por require.",code:'local Util = {}
-function Util.mensagem()
-    print("Olá")
-end
-return Util',explain:"Outro script pode carregar o módulo e chamar Util.mensagem()."},
+ {heading:"Script",text:"Um Script executa código no servidor quando colocado em locais compatíveis, como ServerScriptService. Ele é indicado para regras do jogo, estado compartilhado e validações importantes.",code:'-- ServerScriptService\nprint("Executando no servidor")',explain:"O servidor é a autoridade sobre as regras e os dados importantes."},
+ {heading:"LocalScript",text:"Um LocalScript executa no cliente em locais específicos, como StarterPlayerScripts e PlayerGui. É usado para interfaces, câmera e controles locais.",code:'-- LocalScript em StarterPlayerScripts\nlocal Players = game:GetService("Players")\nlocal player = Players.LocalPlayer',explain:"Players.LocalPlayer só está disponível em contexto de cliente."},
+ {heading:"ModuleScript",text:"Um ModuleScript não é um Script que roda sozinho. Ele disponibiliza um valor por meio de return e é carregado por require.",code:'local Util = {}\nfunction Util.mensagem()\n    print("Olá")\nend\nreturn Util',explain:"Outro script pode carregar o módulo e chamar Util.mensagem()."},
  {heading:"O cliente não é confiável",text:"O cliente pode solicitar ações, mas não deve decidir sozinho valores importantes como moedas, recompensas ou permissões. O servidor verifica se a solicitação é válida."}
  ],
  activities:[
@@ -580,25 +489,9 @@ return Util',explain:"Outro script pode carregar o módulo e chamar Util.mensage
 {
  title:"Roblox: RemoteEvents",category:"ROBLOX LUAU",intro:"Faça cliente e servidor se comunicarem sem entregar a autoridade do jogo ao cliente.",
  sections:[
- {heading:"O que é um RemoteEvent?",text:"RemoteEvents permitem comunicação entre cliente e servidor. Um cliente pode enviar uma solicitação com FireServer; o servidor recebe pelo evento OnServerEvent.",code:'-- LocalScript
-RemoteEvent:FireServer("AbrirPorta")
-
--- Script do servidor
-RemoteEvent.OnServerEvent:Connect(function(player, acao)
-    print(player.Name, acao)
-end)',explain:"O servidor recebe automaticamente o jogador como primeiro argumento do evento."},
- {heading:"O servidor valida a solicitação",text:"Nunca aceite diretamente uma quantidade de moedas, preço ou recompensa enviada pelo cliente. O servidor deve consultar seus próprios dados, verificar distância, permissões, cooldowns e limites.",code:'RemoteEvent.OnServerEvent:Connect(function(player, itemId)
-    local item = Catalogo[itemId]
-    if not item then return end
-    -- validar saldo e concluir a compra no servidor
-end)',explain:"O identificador é tratado como uma solicitação; os dados confiáveis ficam no servidor."},
- {heading:"Comunicação no sentido contrário",text:"O servidor pode enviar uma mensagem a um cliente específico com FireClient. FireAllClients envia para todos os clientes conectados. O cliente recebe usando OnClientEvent.",code:'-- Servidor
-RemoteEvent:FireClient(player, "Compra concluída")
-
--- Cliente
-RemoteEvent.OnClientEvent:Connect(function(mensagem)
-    print(mensagem)
-end)',explain:"FireClient escolhe um destinatário; OnClientEvent recebe a mensagem no cliente."}
+ {heading:"O que é um RemoteEvent?",text:"RemoteEvents permitem comunicação entre cliente e servidor. Um cliente pode enviar uma solicitação com FireServer; o servidor recebe pelo evento OnServerEvent.",code:'-- LocalScript\nRemoteEvent:FireServer("AbrirPorta")\n\n-- Script do servidor\nRemoteEvent.OnServerEvent:Connect(function(player, acao)\n    print(player.Name, acao)\nend)',explain:"O servidor recebe automaticamente o jogador como primeiro argumento do evento."},
+ {heading:"O servidor valida a solicitação",text:"Nunca aceite diretamente uma quantidade de moedas, preço ou recompensa enviada pelo cliente. O servidor deve consultar seus próprios dados, verificar distância, permissões, cooldowns e limites.",code:'RemoteEvent.OnServerEvent:Connect(function(player, itemId)\n    local item = Catalogo[itemId]\n    if not item then return end\n    -- validar saldo e concluir a compra no servidor\nend)',explain:"O identificador é tratado como uma solicitação; os dados confiáveis ficam no servidor."},
+ {heading:"Comunicação no sentido contrário",text:"O servidor pode enviar uma mensagem a um cliente específico com FireClient. FireAllClients envia para todos os clientes conectados. O cliente recebe usando OnClientEvent.",code:'-- Servidor\nRemoteEvent:FireClient(player, "Compra concluída")\n\n-- Cliente\nRemoteEvent.OnClientEvent:Connect(function(mensagem)\n    print(mensagem)\nend)',explain:"FireClient escolhe um destinatário; OnClientEvent recebe a mensagem no cliente."}
  ],
  activities:[
  {type:"COMPLETE A IDEIA",prompt:"Qual método o cliente usa para enviar uma solicitação ao servidor?",context:"RemoteEvent:____Server(...)",label:"MÉTODO",placeholder:"Digite o método...",hint:"Termina com Server.",answers:["fireserver"],solution:"FireServer",explain:"FireServer envia o evento do cliente para o servidor."},
@@ -610,16 +503,9 @@ end)',explain:"FireClient escolhe um destinatário; OnClientEvent recebe a mensa
 {
  title:"Roblox: criação e clonagem",category:"ROBLOX LUAU",intro:"Crie objetos por código, clone modelos e organize suas instâncias no Workspace.",
  sections:[
- {heading:"Instance.new cria uma instância",text:"Instance.new recebe o nome de uma classe e cria um objeto dessa classe. Depois, configure as propriedades necessárias e defina Parent para colocá-lo na hierarquia.",code:'local parte = Instance.new("Part")
-parte.Name = "BlocoNovo"
-parte.Anchored = true
-parte.Parent = workspace',explain:"A Part é criada, configurada e colocada no Workspace."},
- {heading:"Clone copia um objeto",text:"Clone cria uma cópia de uma instância. A cópia precisa receber Parent para aparecer na hierarquia e no mundo quando apropriado.",code:'local modelo = game.ServerStorage:WaitForChild("Inimigo")
-local copia = modelo:Clone()
-copia.Parent = workspace',explain:"O modelo original fica em ServerStorage e a cópia é colocada no Workspace."},
- {heading:"Organize objetos em pastas",text:"Folders ajudam a manter o Explorer organizado. Em jogos maiores, separe objetos ativos, modelos, mapas e itens por responsabilidade.",code:'local pasta = Instance.new("Folder")
-pasta.Name = "ObjetosCriados"
-pasta.Parent = workspace',explain:"A pasta aparece como filha de Workspace."}
+ {heading:"Instance.new cria uma instância",text:"Instance.new recebe o nome de uma classe e cria um objeto dessa classe. Depois, configure as propriedades necessárias e defina Parent para colocá-lo na hierarquia.",code:'local parte = Instance.new("Part")\nparte.Name = "BlocoNovo"\nparte.Anchored = true\nparte.Parent = workspace',explain:"A Part é criada, configurada e colocada no Workspace."},
+ {heading:"Clone copia um objeto",text:"Clone cria uma cópia de uma instância. A cópia precisa receber Parent para aparecer na hierarquia e no mundo quando apropriado.",code:'local modelo = game.ServerStorage:WaitForChild("Inimigo")\nlocal copia = modelo:Clone()\ncopia.Parent = workspace',explain:"O modelo original fica em ServerStorage e a cópia é colocada no Workspace."},
+ {heading:"Organize objetos em pastas",text:"Folders ajudam a manter o Explorer organizado. Em jogos maiores, separe objetos ativos, modelos, mapas e itens por responsabilidade.",code:'local pasta = Instance.new("Folder")\npasta.Name = "ObjetosCriados"\npasta.Parent = workspace',explain:"A pasta aparece como filha de Workspace."}
  ],
  activities:[
  {type:"COMPLETE A IDEIA",prompt:"Qual função cria uma nova instância no Roblox?",context:'local parte = ____.new("Part")',label:"FUNÇÃO",placeholder:"Digite a função...",hint:"Começa com Instance.",answers:["instance.new"],solution:"Instance.new",explain:"Instance.new cria uma instância da classe informada."},
@@ -631,8 +517,7 @@ pasta.Parent = workspace',explain:"A pasta aparece como filha de Workspace."}
 {
  title:"Roblox: vetores e posições",category:"ROBLOX LUAU",intro:"Trabalhe com posições tridimensionais usando Vector3 e entenda os eixos do mundo.",
  sections:[
- {heading:"O mundo tem três eixos",text:"Vector3 representa um vetor com X, Y e Z. Em uma posição, X representa esquerda/direita, Y representa baixo/cima e Z representa frente/trás no sistema de coordenadas do Roblox.",code:'local posicao = Vector3.new(10, 5, -3)
-parte.Position = posicao',explain:"A peça recebe X = 10, Y = 5 e Z = -3."},
+ {heading:"O mundo tem três eixos",text:"Vector3 representa um vetor com X, Y e Z. Em uma posição, X representa esquerda/direita, Y representa baixo/cima e Z representa frente/trás no sistema de coordenadas do Roblox.",code:'local posicao = Vector3.new(10, 5, -3)\nparte.Position = posicao',explain:"A peça recebe X = 10, Y = 5 e Z = -3."},
  {heading:"Somar vetores desloca",text:"Você pode somar um deslocamento à posição atual. Isso é útil para posicionar cópias ou mover objetos em relação a um ponto de referência.",code:'parte.Position = parte.Position + Vector3.new(0, 5, 0)',explain:"A peça recebe um deslocamento de 5 studs para cima."},
  {heading:"CFrame representa transformação",text:"CFrame representa posição e rotação. Para posicionar um objeto com orientação, use CFrame. Modelos também podem ser movidos com PivotTo.",code:'modelo:PivotTo(CFrame.new(0, 5, 0))',explain:"PivotTo move o pivô do Model para a transformação indicada."}
  ],
@@ -646,14 +531,9 @@ parte.Position = posicao',explain:"A peça recebe X = 10, Y = 5 e Z = -3."},
 {
  title:"Roblox: interfaces e LocalPlayer",category:"ROBLOX LUAU",intro:"Conheça a estrutura de uma interface e acesse o jogador local em um LocalScript.",
  sections:[
- {heading:"ScreenGui e PlayerGui",text:"Interfaces de tela normalmente usam ScreenGui dentro do PlayerGui do jogador. StarterGui contém interfaces que são copiadas para PlayerGui quando o personagem/jogador é inicializado.",code:'local Players = game:GetService("Players")
-local player = Players.LocalPlayer
-local playerGui = player:WaitForChild("PlayerGui")',explain:"O LocalScript encontra o jogador atual e sua pasta de interfaces."},
- {heading:"Acesse elementos pelo nome",text:"Use WaitForChild para encontrar elementos da interface quando precisar aguardar sua criação. Nomes e hierarquia devem corresponder ao Explorer.",code:'local gui = playerGui:WaitForChild("MainGui")
-local botao = gui:WaitForChild("PlayButton")',explain:"O script encontra primeiro a ScreenGui e depois o botão filho."},
- {heading:"Eventos de botão",text:"TextButton e ImageButton possuem o evento Activated, que funciona com diferentes formas de entrada, incluindo toque e mouse.",code:'botao.Activated:Connect(function()
-    print("Botão ativado")
-end)',explain:"A função é executada quando o botão é ativado."}
+ {heading:"ScreenGui e PlayerGui",text:"Interfaces de tela normalmente usam ScreenGui dentro do PlayerGui do jogador. StarterGui contém interfaces que são copiadas para PlayerGui quando o personagem/jogador é inicializado.",code:'local Players = game:GetService("Players")\nlocal player = Players.LocalPlayer\nlocal playerGui = player:WaitForChild("PlayerGui")',explain:"O LocalScript encontra o jogador atual e sua pasta de interfaces."},
+ {heading:"Acesse elementos pelo nome",text:"Use WaitForChild para encontrar elementos da interface quando precisar aguardar sua criação. Nomes e hierarquia devem corresponder ao Explorer.",code:'local gui = playerGui:WaitForChild("MainGui")\nlocal botao = gui:WaitForChild("PlayButton")',explain:"O script encontra primeiro a ScreenGui e depois o botão filho."},
+ {heading:"Eventos de botão",text:"TextButton e ImageButton possuem o evento Activated, que funciona com diferentes formas de entrada, incluindo toque e mouse.",code:'botao.Activated:Connect(function()\n    print("Botão ativado")\nend)',explain:"A função é executada quando o botão é ativado."}
  ],
  activities:[
  {type:"COMPLETE A IDEIA",prompt:"Qual propriedade do serviço Players retorna o jogador do cliente atual?",context:"Players.____",label:"PROPRIEDADE",placeholder:"Digite o nome...",hint:"Contém a palavra Local.",answers:["localplayer"],solution:"LocalPlayer",explain:"LocalPlayer identifica o jogador associado ao cliente atual."},
@@ -665,20 +545,9 @@ end)',explain:"A função é executada quando o botão é ativado."}
 {
  title:"Roblox: validação e segurança",category:"ROBLOX LUAU",intro:"Proteja sistemas de jogo validando dados no servidor e limitando solicitações.",
  sections:[
- {heading:"Nunca confie no cliente",text:"Um jogador pode modificar o próprio cliente. Por isso, dados enviados por LocalScripts não devem ser considerados verdadeiros só porque vieram da sua interface. O servidor precisa verificar tudo que afeta o jogo.",code:'RemoteEvent.OnServerEvent:Connect(function(player, quantidade)
-    if typeof(quantidade) ~= "number" then return end
-    if quantidade < 1 or quantidade > 10 then return end
-    -- continuar após validar
-end)',explain:"O servidor verifica tipo e limites antes de continuar."},
- {heading:"Valide contexto e permissões",text:"Além do tipo, confira se o jogador pode realizar a ação: possui o item, tem saldo suficiente, está perto do objeto e não está em cooldown. Não aceite preço enviado pelo cliente; consulte o catálogo do servidor.",code:'local item = Catalogo[itemId]
-if not item then return end
-if moedas[player] < item.Price then return end',explain:"O preço vem do catálogo confiável, não da solicitação do cliente."},
- {heading:"Use limites e cooldowns",text:"Um RemoteEvent pode ser chamado muitas vezes. Controle a frequência das solicitações no servidor e rejeite chamadas repetidas fora das regras do jogo.",code:'local ultimoPedido = {}
-local agora = os.clock()
-if ultimoPedido[player] and agora - ultimoPedido[player] < 1 then
-    return
-end
-ultimoPedido[player] = agora',explain:"O exemplo limita a frequência a uma solicitação por intervalo de um segundo."}
+ {heading:"Nunca confie no cliente",text:"Um jogador pode modificar o próprio cliente. Por isso, dados enviados por LocalScripts não devem ser considerados verdadeiros só porque vieram da sua interface. O servidor precisa verificar tudo que afeta o jogo.",code:'RemoteEvent.OnServerEvent:Connect(function(player, quantidade)\n    if typeof(quantidade) ~= "number" then return end\n    if quantidade < 1 or quantidade > 10 then return end\n    -- continuar após validar\nend)',explain:"O servidor verifica tipo e limites antes de continuar."},
+ {heading:"Valide contexto e permissões",text:"Além do tipo, confira se o jogador pode realizar a ação: possui o item, tem saldo suficiente, está perto do objeto e não está em cooldown. Não aceite preço enviado pelo cliente; consulte o catálogo do servidor.",code:'local item = Catalogo[itemId]\nif not item then return end\nif moedas[player] < item.Price then return end',explain:"O preço vem do catálogo confiável, não da solicitação do cliente."},
+ {heading:"Use limites e cooldowns",text:"Um RemoteEvent pode ser chamado muitas vezes. Controle a frequência das solicitações no servidor e rejeite chamadas repetidas fora das regras do jogo.",code:'local ultimoPedido = {}\nlocal agora = os.clock()\nif ultimoPedido[player] and agora - ultimoPedido[player] < 1 then\n    return\nend\nultimoPedido[player] = agora',explain:"O exemplo limita a frequência a uma solicitação por intervalo de um segundo."}
  ],
  activities:[
  {type:"ESCOLHA O LADO",prompt:"Onde deve acontecer a validação final de uma compra?",context:"A compra altera moedas e inventário.",label:"RESPOSTA",placeholder:"Digite cliente ou servidor...",hint:"O lado confiável controla os dados do jogo.",answers:["servidor"],solution:"Servidor",explain:"O servidor deve validar e aplicar mudanças importantes."},
@@ -690,17 +559,9 @@ ultimoPedido[player] = agora',explain:"O exemplo limita a frequência a uma soli
 {
  title:"Projeto guiado: sistema de moedas",category:"PROJETOS",intro:"Junte variáveis, funções, tabelas e validação para planejar um sistema simples de moedas.",
  sections:[
- {heading:"Modele os dados",text:"Comece definindo onde os dados confiáveis ficam. Para um protótipo, uma tabela no servidor pode associar cada jogador ao saldo atual. Em um jogo publicado, pense também em persistência e tratamento de falhas.",code:'local moedasPorJogador = {}
-
-local function saldoDe(player)
-    return moedasPorJogador[player] or 0
-end',explain:"A tabela associa o jogador ao saldo. O operador or fornece 0 quando ainda não existe valor."},
- {heading:"Crie uma função de recompensa",text:"Uma função pode centralizar a regra de adicionar moedas. Verifique os argumentos antes de atualizar o saldo.",code:'local function adicionarMoedas(player, quantidade)
-    if quantidade <= 0 then return end
-    moedasPorJogador[player] = saldoDe(player) + quantidade
-end',explain:"A função recusa quantidades não positivas e atualiza o saldo."},
- {heading:"Defina limites claros",text:"Decida quem pode chamar a função, quando a recompensa é concedida e como evitar que o mesmo evento seja recompensado várias vezes. O servidor deve controlar a origem da recompensa.",code:'local recompensasRecebidas = {}
--- registre no servidor quais objetivos já foram concluídos',explain:"Registrar objetivos concluídos ajuda a impedir recompensas duplicadas."},
+ {heading:"Modele os dados",text:"Comece definindo onde os dados confiáveis ficam. Para um protótipo, uma tabela no servidor pode associar cada jogador ao saldo atual. Em um jogo publicado, pense também em persistência e tratamento de falhas.",code:'local moedasPorJogador = {}\n\nlocal function saldoDe(player)\n    return moedasPorJogador[player] or 0\nend',explain:"A tabela associa o jogador ao saldo. O operador or fornece 0 quando ainda não existe valor."},
+ {heading:"Crie uma função de recompensa",text:"Uma função pode centralizar a regra de adicionar moedas. Verifique os argumentos antes de atualizar o saldo.",code:'local function adicionarMoedas(player, quantidade)\n    if quantidade <= 0 then return end\n    moedasPorJogador[player] = saldoDe(player) + quantidade\nend',explain:"A função recusa quantidades não positivas e atualiza o saldo."},
+ {heading:"Defina limites claros",text:"Decida quem pode chamar a função, quando a recompensa é concedida e como evitar que o mesmo evento seja recompensado várias vezes. O servidor deve controlar a origem da recompensa.",code:'local recompensasRecebidas = {}\n-- registre no servidor quais objetivos já foram concluídos',explain:"Registrar objetivos concluídos ajuda a impedir recompensas duplicadas."},
  {heading:"Pense no ciclo completo",text:"Um sistema real precisa inicializar dados quando o jogador entra, atualizar a interface, salvar dados de forma segura e limpar tabelas quando ele sai. Separe essas responsabilidades em funções ou módulos."}
  ],
  activities:[
