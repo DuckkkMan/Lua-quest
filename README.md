@@ -1,26 +1,32 @@
 # Lua Quest
 
-Curso interativo em português para aprender **Lua** e avançar para **Roblox Luau**, com teoria separada da prática e um caminho de progresso por unidades.
+Curso interativo em português para aprender **Lua** e avançar para **Roblox Luau**, com teoria separada da prática e um caminho visual dividido em unidades.
 
 ## Como executar
 Abra `index.html` em um navegador moderno. Não exige instalação nem servidor.
 
 ## Arquivos
 - `index.html`: estrutura das telas.
-- `style.css`: tema escuro, caminho de unidades, componentes e layout responsivo.
+- `style.css`: tema escuro, caminho por unidades, componentes e layout responsivo.
 - `script.js`: conteúdo, atividades, progresso e interações.
 
-## Estrutura do curso
-O curso é dividido em três partes:
-1. **Fundamentos de Lua:** sintaxe, dados, operadores, decisões, loops, funções, tabelas, módulos e depuração.
-2. **Roblox Luau:** objetos, propriedades, eventos, scripts, interfaces, RemoteEvents, vetores e validação no servidor.
-3. **Projetos:** aplicação dos conceitos em sistemas de jogo.
+## Curso
+- **31 etapas**
+- **124 atividades**
+- Explicações, exemplos de código, dicas e resolução comentada.
+- Aulas de Lua separadas das aulas de Roblox Luau.
+- A próxima etapa é liberada após concluir a anterior.
 
-Cada etapa tem uma parte de **Aprender**, com explicações e exemplos, e outra de **Praticar**, com atividades e dicas.
+### Unidades
+1. Lua: primeiros passos
+2. Lua: lógica e repetição
+3. Lua: dados e organização
+4. Lua: funções e ferramentas
+5. Roblox Luau
+6. Projeto final
 
 ## Recursos
-- Caminho visual agrupado por unidades.
-- Etapas bloqueadas, disponíveis e concluídas.
+- Caminho visual com etapas bloqueadas, disponíveis e concluídas.
 - Progresso salvo no navegador.
 - Pesquisa, revisão, favoritos e anotações.
 - Preferências de cor, tamanho do texto e animações.
