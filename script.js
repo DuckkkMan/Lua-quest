@@ -141,7 +141,8 @@ activities:[
 {type:"ENTENDA A SEGURANÇA",prompt:"Onde deve ficar a validação de uma compra importante enviada pelo jogador?",context:"O cliente pode ser modificado por quem está jogando.",label:"RESPOSTA",placeholder:"Responda servidor ou cliente...",hint:"Não confie em valores enviados pelo dispositivo do jogador.",answers:["servidor"],solution:"Servidor",explain:"O servidor precisa validar preço, saldo e permissões antes de concluir a compra."}]}
 ];
 
-const state={current:0,task:0,completed:JSON.parse(localStorage.getItem("lua-path-completed")||"[]")};
+function readStore(key,fallback){try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value);}catch(error){console.warn("Dados locais inválidos:",key);return fallback;}}
+const state={current:0,task:0,completed:readStore("lua-path-completed",[])};
 const $=s=>document.querySelector(s);
 const normalize=v=>v.trim().replace(/\r/g,"").replace(/[\t ]+/g," ").split("\n").map(x=>x.trim()).join("\n");
 function save(){localStorage.setItem("lua-path-completed",JSON.stringify(state.completed));renderPath();}
@@ -175,9 +176,9 @@ renderPath();
 
 // Recursos extras: pesquisa, favoritos, anotações, revisão e preferências.
 const extraState = {
-  bookmarks: JSON.parse(localStorage.getItem("lua-bookmarks") || "[]"),
-  notes: JSON.parse(localStorage.getItem("lua-notes") || "{}"),
-  settings: JSON.parse(localStorage.getItem("lua-settings") || '{"accent":"green","font":"normal","motion":true}'),
+  bookmarks: readStore("lua-bookmarks", []),
+  notes: readStore("lua-notes", {}),
+  settings: readStore("lua-settings", {accent:"green",font:"normal",motion:true}),
   review: false
 };
 function safeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch(error){console.warn("Não foi possível salvar:",error);}}
@@ -288,10 +289,10 @@ addPathTools();
 refreshExtraStats();
 
 function naturalAnswer(value){
- return String(value).normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("pt-BR").replace(/[^\\p{L}\\p{N}\\s]/gu," ").replace(/\\s+/g," ").trim();
+ return String(value).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt-BR").replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim();
 }
 function codeAnswer(value){
- return String(value).replace(/\\r/g,"").split("\\n").map(line=>line.trim().replace(/\\s+/g," ")).join("\\n").trim();
+ return String(value).replace(/\r/g,"").split("\n").map(line=>line.trim().replace(/\s+/g," ")).join("\n").trim();
 }
 function editDistance(a,b){
  const row=Array.from({length:b.length+1},(_,i)=>i);
@@ -300,9 +301,8 @@ function editDistance(a,b){
 }
 function check(){
  const t=lessons[state.current].activities[state.task],raw=$("#answer-code").value;
- const isCode=/CÓDIGO|CODIGO/.test((t.label||"").toUpperCase())||/ESCREVA CÓDIGO|CORRIJA O CÓDIGO/.test(t.type.toUpperCase())||t.answers.some(x=>x.includes("\\n")||/\\b(local|print|if|for|while|function|game:GetService)\\b/.test(x));
- const answer=isCode?codeAnswer(raw):naturalAnswer(raw);
- const accepted=t.answers.map(x=>isCode?codeAnswer(x):naturalAnswer(x));
+ const isCode=/CÓDIGO|CODIGO/.test((t.label||"").toUpperCase())||/ESCREVA CÓDIGO|CORRIJA O CÓDIGO/.test(t.type.toUpperCase())||t.answers.some(x=>x.includes("\n")||/\b(local|print|if|for|while|function|game:GetService)\b/.test(x));
+ const answer=isCode?codeAnswer(raw):naturalAnswer(raw),accepted=t.answers.map(x=>isCode?codeAnswer(x):naturalAnswer(x));
  const correct=accepted.some(target=>{
   if(isCode)return answer===target;
   if(answer===target)return true;
@@ -320,32 +320,31 @@ function setupCodeEditor(){
  help.innerHTML="<span>Tab: indentação</span><span>Enter: próxima linha organizada</span><span>() [] {} e aspas: fechamento automático</span>";
  editor.after(help);
  editor.addEventListener("keydown",event=>{
-  const tick=String.fromCharCode(96),pairs={"(":")","[":"]","{":"}","\\"":"\\"","'":"'"};pairs[tick]=tick;
+  const tick=String.fromCharCode(96),doubleQuote=String.fromCharCode(34),singleQuote=String.fromCharCode(39);
+  const pairs={"(":")","[":"]","{":"}"};pairs[doubleQuote]=doubleQuote;pairs[singleQuote]=singleQuote;pairs[tick]=tick;
   const start=editor.selectionStart,end=editor.selectionEnd,value=editor.value,selected=value.slice(start,end);
   if(Object.prototype.hasOwnProperty.call(pairs,event.key)){
    event.preventDefault();const close=pairs[event.key];editor.setRangeText(selected?event.key+selected+close:event.key+close,start,end,"select");
    editor.setSelectionRange(start+1,start+1+selected.length);return;
   }
-  if([")","]","}","\\"","'"].includes(event.key)&&value[start]===event.key){event.preventDefault();editor.setSelectionRange(start+1,start+1);return;}
-  if(event.key===tick&&value[start]===tick){event.preventDefault();editor.setSelectionRange(start+1,start+1);return;}
+  if([")","]","}",doubleQuote,singleQuote,tick].includes(event.key)&&value[start]===event.key){event.preventDefault();editor.setSelectionRange(start+1,start+1);return;}
   if(event.key==="Tab"){
    event.preventDefault();
-   if(event.shiftKey){const lineStart=value.lastIndexOf("\\n",start-1)+1,before=value.slice(lineStart,start);if(before.startsWith("    "))editor.setRangeText("",lineStart,lineStart+4,"start");else if(before.startsWith("\\t"))editor.setRangeText("",lineStart,lineStart+1,"start");}
-   else if(start!==end){const lineStart=value.lastIndexOf("\\n",start-1)+1,block=value.slice(lineStart,end).replace(/^/gm,"    ");editor.setRangeText(block,lineStart,end,"select");}
+   if(event.shiftKey){const lineStart=value.lastIndexOf("\n",start-1)+1,before=value.slice(lineStart,start);if(before.startsWith("    "))editor.setRangeText("",lineStart,lineStart+4,"start");else if(before.startsWith("\t"))editor.setRangeText("",lineStart,lineStart+1,"start");}
+   else if(start!==end){const lineStart=value.lastIndexOf("\n",start-1)+1,block=value.slice(lineStart,end).replace(/^/gm,"    ");editor.setRangeText(block,lineStart,end,"select");}
    else editor.setRangeText("    ",start,end,"end");
    return;
   }
   if(event.key==="Enter"){
-   event.preventDefault();const lineStart=value.lastIndexOf("\\n",start-1)+1,indent=(value.slice(lineStart,start).match(/^\\s*/)||[""])[0],before=value.slice(lineStart,start).trimEnd();
-   const add=/\\b(then|do|function)\\s*$/.test(before)||/[{[(]\\s*$/.test(before)?"    ":"";
-   const remove=/^\\s*end\\b/.test(value.slice(start))?4:0;
-   editor.setRangeText("\\n"+indent.slice(0,Math.max(0,indent.length-remove))+add,start,end,"end");
+   event.preventDefault();const lineStart=value.lastIndexOf("\n",start-1)+1,indent=(value.slice(lineStart,start).match(/^\s*/)||[""])[0],before=value.slice(lineStart,start).trimEnd();
+   const add=/\b(then|do|function)\s*$/.test(before)||/[{[(]\s*$/.test(before)?"    ":"";
+   const remove=/^\s*end\b/.test(value.slice(start))?4:0;
+   editor.setRangeText("\n"+indent.slice(0,Math.max(0,indent.length-remove))+add,start,end,"end");
   }
  });
 }
 const originalRenderTaskForEditor=renderTask;
 renderTask=function(){originalRenderTaskForEditor();setupCodeEditor();};
 setupCodeEditor();
-
 const practicalMissions = [{"type":"MISSÃO: TELA INICIAL","prompt":"Guarde Aventura Lua em uma variável jogo e mostre Bem-vindo a Aventura Lua usando print.","context":"Use concatenação com ..","label":"CÓDIGO LUA","placeholder":"Crie a variável e a mensagem...","hint":"Use local jogo = \"Aventura Lua\" e .. para juntar os textos.","answers":["local jogo = \"Aventura Lua\"\nprint(\"Bem-vindo a \" .. jogo)"],"solution":"local jogo = \"Aventura Lua\"\nprint(\"Bem-vindo a \" .. jogo)","explain":"A variável guarda o nome do jogo e a concatenação monta a mensagem."},{"type":"MISSÃO: INICIAR PARTIDA","prompt":"Adicione um comentário dizendo que a próxima linha inicia a partida e depois mostre Partida iniciada.","context":"O comentário deve ficar em uma linha separada.","label":"CÓDIGO LUA","placeholder":"Escreva as duas linhas...","hint":"Comentários começam com --.","answers":["-- Inicia a partida\nprint(\"Partida iniciada\")"],"solution":"-- Inicia a partida\nprint(\"Partida iniciada\")","explain":"A primeira linha é comentário; a segunda é executada."},{"type":"MISSÃO: RECOMPENSA","prompt":"Um jogador tinha 20 moedas e ganhou mais 15. Crie moedas, atualize o valor e mostre o total.","context":"Use declaração, atualização e print.","label":"CÓDIGO LUA","placeholder":"Escreva o código...","hint":"Use moedas = moedas + 15.","answers":["local moedas = 20\nmoedas = moedas + 15\nprint(moedas)"],"solution":"local moedas = 20\nmoedas = moedas + 15\nprint(moedas)","explain":"O total final é 35 moedas."},{"type":"MISSÃO: INSPECIONAR DADOS","prompt":"Crie nome com o texto Lua e mostre o tipo dela usando type.","context":"Use print(type(nome)).","label":"CÓDIGO LUA","placeholder":"Escreva duas linhas...","hint":"Use local nome = \"Lua\".","answers":["local nome = \"Lua\"\nprint(type(nome))"],"solution":"local nome = \"Lua\"\nprint(type(nome))","explain":"type retorna string porque nome guarda texto."},{"type":"MISSÃO: LOJA DO JOGO","prompt":"Um item custa 35 moedas e o jogador compra 3. Calcule o custo total em total e mostre o resultado.","context":"Use multiplicação.","label":"CÓDIGO LUA","placeholder":"Escreva o cálculo...","hint":"Multiplique 35 por 3.","answers":["local total = 35 * 3\nprint(total)"],"solution":"local total = 35 * 3\nprint(total)","explain":"O custo total é 105 moedas."},{"type":"MISSÃO: MENSAGEM DO JOGADOR","prompt":"Monte a mensagem Jogador: Ana usando uma variável nome e concatenação.","context":"A variável nome deve guardar \"Ana\".","label":"CÓDIGO LUA","placeholder":"Escreva o código...","hint":"Use \"Jogador: \" .. nome.","answers":["local nome = \"Ana\"\nlocal mensagem = \"Jogador: \" .. nome"],"solution":"local nome = \"Ana\"\nlocal mensagem = \"Jogador: \" .. nome","explain":"O operador .. une o texto fixo ao valor da variável."},{"type":"MISSÃO: REQUISITO DE COMPRA","prompt":"Crie temDinheiro para verificar se moedas é maior ou igual a 50.","context":"Considere que moedas já existe.","label":"CÓDIGO LUA","placeholder":"Declare a variável...","hint":"Use o operador >=.","answers":["local temDinheiro = moedas >= 50"],"solution":"local temDinheiro = moedas >= 50","explain":"A comparação resulta em true quando moedas vale 50 ou mais."},{"type":"MISSÃO: PORTA BLOQUEADA","prompt":"Se nivel for 10 ou mais, mostre Acesso liberado; caso contrário, mostre Continue jogando.","context":"Considere que nivel já existe. Use if, else e end.","label":"CÓDIGO LUA","placeholder":"Escreva a estrutura...","hint":"A condição é nivel >= 10.","answers":["if nivel >= 10 then\n    print(\"Acesso liberado\")\nelse\n    print(\"Continue jogando\")\nend"],"solution":"if nivel >= 10 then\n    print(\"Acesso liberado\")\nelse\n    print(\"Continue jogando\")\nend","explain":"if testa o nível e else trata o caso contrário."},{"type":"MISSÃO: BAÚ ESPECIAL","prompt":"Um baú só abre se o jogador tiver uma chave e pelo menos 100 pontos. Escreva a condição.","context":"Use temChave e pontos.","label":"CONDIÇÃO LUA","placeholder":"Escreva a condição...","hint":"Combine as condições usando and.","answers":["temChave and pontos >= 100"],"solution":"temChave and pontos >= 100","explain":"and exige que as duas condições sejam verdadeiras."},{"type":"MISSÃO: CONTADOR","prompt":"Faça um contador começar em 1 e repetir enquanto for menor que 4, mostrando o valor em cada volta.","context":"Atualize o contador dentro do loop.","label":"CÓDIGO LUA","placeholder":"Escreva o loop...","hint":"Some 1 ao contador dentro do while.","answers":["local contador = 1\nwhile contador < 4 do\n    print(contador)\n    contador = contador + 1\nend"],"solution":"local contador = 1\nwhile contador < 4 do\n    print(contador)\n    contador = contador + 1\nend","explain":"O contador mostra 1, 2 e 3 e depois o loop termina."},{"type":"MISSÃO: CONTAGEM REGRESSIVA","prompt":"Use for para mostrar os números de 5 até 1 em ordem decrescente.","context":"Use o passo -1.","label":"CÓDIGO LUA","placeholder":"Escreva o loop...","hint":"Use for i = 5, 1, -1 do.","answers":["for i = 5, 1, -1 do\n    print(i)\nend"],"solution":"for i = 5, 1, -1 do\n    print(i)\nend","explain":"O passo -1 faz o contador diminuir."},{"type":"MISSÃO: CALCULADORA","prompt":"Crie uma função dobrar que recebe valor e retorna valor multiplicado por 2.","context":"Use local function e return.","label":"CÓDIGO LUA","placeholder":"Escreva a função...","hint":"A função recebe um parâmetro chamado valor.","answers":["local function dobrar(valor)\n    return valor * 2\nend"],"solution":"local function dobrar(valor)\n    return valor * 2\nend","explain":"A função recebe um número e retorna o dobro."},{"type":"MISSÃO: PERFIL DO JOGADOR","prompt":"Crie uma tabela jogador com nome Lia, nivel 3 e moedas 50.","context":"Use as chaves nome, nivel e moedas.","label":"CÓDIGO LUA","placeholder":"Escreva a tabela...","hint":"Use local jogador = {nome = \"Lia\", nivel = 3, moedas = 50}.","answers":["local jogador = {nome = \"Lia\", nivel = 3, moedas = 50}"],"solution":"local jogador = {nome = \"Lia\", nivel = 3, moedas = 50}","explain":"A tabela reúne informações relacionadas ao jogador."},{"type":"MISSÃO: MOCHILA","prompt":"Percorra itens com ipairs e mostre cada item.","context":"Considere local itens = {\"Pocao\", \"Chave\", \"Mapa\"}","label":"CÓDIGO LUA","placeholder":"Escreva o loop...","hint":"Use for indice, item in ipairs(itens) do.","answers":["for indice, item in ipairs(itens) do\n    print(item)\nend"],"solution":"for indice, item in ipairs(itens) do\n    print(item)\nend","explain":"ipairs percorre os itens sequenciais da lista."},{"type":"MISSÃO: DADO OPCIONAL","prompt":"Antes de usar jogador.pontos, verifique se essa chave está ausente.","context":"Use if e compare com nil. Não precisa adicionar print.","label":"CÓDIGO LUA","placeholder":"Escreva a condição...","hint":"A condição é jogador.pontos == nil.","answers":["if jogador.pontos == nil then\nend"],"solution":"if jogador.pontos == nil then\nend","explain":"A condição verifica se a chave pontos não possui valor."},{"type":"MISSÃO: ROBLOX","prompt":"Obtenha o serviço Players usando game:GetService e guarde em uma variável local Players.","context":"Escreva apenas a linha de código Luau.","label":"CÓDIGO LUAU","placeholder":"Escreva a linha...","hint":"local Players = game:GetService(\"Players\")","answers":["local Players = game:GetService(\"Players\")"],"solution":"local Players = game:GetService(\"Players\")","explain":"GetService retorna a referência ao serviço Players."}];
 for(let i=0;i<lessons.length;i++) lessons[i].activities.push(practicalMissions[i]);
