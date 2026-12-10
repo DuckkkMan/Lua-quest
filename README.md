@@ -1,28 +1,34 @@
 # Lua
 
-Um curso introdutório de programação com Lua, feito para ensinar os conceitos antes de pedir que a pessoa resolva exercícios.
+Curso interativo em português para aprender fundamentos de programação com Lua, com uma trilha visual de etapas.
 
-## Estrutura
-- `index.html`: estrutura da página.
-- `style.css`: estilos e layout.
-- `script.js`: conteúdo das aulas, navegação, desafios e progresso.
-
-## Executar
+## Como usar
 Abra `index.html` em um navegador moderno. Não é necessário instalar dependências nem iniciar um servidor.
 
-## Conteúdo atual
-1. O que é Lua?
-2. Comentários no código.
-3. Variáveis.
-4. Tipos de dados.
-5. Operações matemáticas.
+## Estrutura
+- `index.html`: estrutura da interface.
+- `style.css`: visual escuro, responsivo e componentes da trilha.
+- `script.js`: conteúdo, navegação, exercícios e salvamento do progresso.
 
-Cada aula contém explicação, exemplos comentados, um desafio para escrever código, dica e exemplo de solução. O progresso fica salvo no navegador.
+## Como o curso funciona
+Cada etapa é dividida em duas partes:
+1. **Aprender:** explicações, exemplos de código e comentários sobre o que acontece.
+2. **Atividades:** três desafios separados do conteúdo, com escrita de código, interpretação, previsão de resultado e correção de erros.
 
-**Nota:** os desafios conferem a resposta escrita, mas o site ainda não possui um interpretador para executar código Lua livremente.
+É necessário concluir as atividades de uma etapa para liberar a próxima. O progresso fica salvo no navegador.
 
-## Organização
-O projeto é mantido diretamente na branch `main`. HTML, CSS e JavaScript ficam em arquivos separados.
+## Conteúdo
+1. Conhecendo a programação
+2. Comentários
+3. Variáveis
+4. Tipos de dados
+5. Operações matemáticas
+6. Juntando textos
+7. Comparações
+8. Tomando decisões: if e else
+
+## Limitação atual
+As atividades verificam respostas esperadas; o site ainda não executa código Lua livremente em um interpretador. As respostas aceitas são comparadas com o que foi digitado, então algumas soluções equivalentes podem não ser reconhecidas.
 
 ## Licença
 Consulte `LICENSE`.
