@@ -1,6 +1,6 @@
 # Lua
 
-Curso interativo em português para aprender fundamentos de programação com Lua e dar os primeiros passos em Roblox Luau.
+Curso interativo em português para aprender programação com Lua e dar os primeiros passos em Roblox Luau.
 
 ## Como executar
 Abra `index.html` em um navegador moderno. O curso não exige instalação nem servidor.
@@ -13,18 +13,9 @@ Abra `index.html` em um navegador moderno. O curso não exige instalação nem s
 ## Organização do curso
 Cada etapa tem duas partes separadas:
 1. **Aprender:** explicações, exemplos e comentários sobre o código.
-2. **Atividades:** três desafios com interpretação, previsão de resultado, escrita e correção de código.
+2. **Atividades:** quatro desafios por etapa, misturando interpretação, previsão de resultado, correção e missões práticas.
 
-A próxima etapa é liberada após concluir as atividades da etapa atual.
-
-## Recursos
-- Caminho visual com etapas bloqueadas e concluídas.
-- Pesquisa de etapas.
-- Revisão aleatória de etapas já concluídas.
-- Favoritar etapas e guardar anotações por aula.
-- Preferências de cor de destaque, tamanho do texto e animações.
-- Progresso e preferências salvos no navegador.
-- Atalhos: `Ctrl + Enter` para conferir, `Alt + H` para dica e `Esc` para voltar/fechar opções.
+O curso tem 16 etapas e 64 atividades. A próxima etapa é liberada após concluir as atividades da etapa atual.
 
 ## Conteúdo
 1. Conhecendo a programação
@@ -44,8 +35,25 @@ A próxima etapa é liberada após concluir as atividades da etapa atual.
 15. nil e escopo
 16. Primeiros passos no Roblox Luau
 
+## Editor de atividades
+- Fecha automaticamente `()`, `[]`, `{}`, aspas simples, aspas duplas e crases.
+- Tab insere indentação; Shift + Tab remove indentação.
+- Enter mantém a indentação e adiciona recuo após `then`, `do` e `function`.
+- Pula um caractere de fechamento que já foi inserido automaticamente.
+- Espaços e indentação diferentes não fazem uma resposta de código correta ser rejeitada.
+- Respostas de texto aceitam pequenas diferenças de acentuação e erros simples de digitação.
+
+## Recursos
+- Caminho visual com etapas bloqueadas e concluídas.
+- Pesquisa de etapas.
+- Revisão aleatória de etapas já concluídas.
+- Favoritar etapas e guardar anotações por aula.
+- Preferências de cor de destaque, tamanho do texto e animações.
+- Progresso e preferências salvos no navegador.
+- Atalhos: `Ctrl + Enter` para conferir, `Alt + H` para dica e `Esc` para voltar/fechar opções.
+
 ## Limitação do avaliador
-As atividades comparam a resposta com alternativas cadastradas. O site ainda não executa código Lua livremente nem reconhece todas as soluções equivalentes. Em alguns desafios de texto, respostas diferentes podem não ser aceitas mesmo quando a ideia está correta.
+As atividades verificam respostas com alternativas cadastradas. O site ainda não executa código Lua livremente nem reconhece todas as soluções equivalentes. Respostas de código precisam manter a lógica e os símbolos corretos.
 
 ## Privacidade
 O progresso, as preferências, os favoritos e as anotações são armazenados localmente no navegador por meio de `localStorage`. Não há conta nem envio desses dados para um servidor.
