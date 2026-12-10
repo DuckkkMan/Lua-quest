@@ -142,7 +142,8 @@ activities:[
 ];
 
 function readStore(key,fallback){try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value);}catch(error){console.warn("Dados locais inválidos:",key);return fallback;}}
-const state={current:0,task:0,completed:readStore("lua-path-completed",[])};
+const savedCompleted=readStore("lua-path-completed",[]);
+const state={current:0,task:0,completed:Array.isArray(savedCompleted)?savedCompleted:[]};
 const $=s=>document.querySelector(s);
 const normalize=v=>v.trim().replace(/\r/g,"").replace(/[\t ]+/g," ").split("\n").map(x=>x.trim()).join("\n");
 function save(){localStorage.setItem("lua-path-completed",JSON.stringify(state.completed));renderPath();}
@@ -176,9 +177,9 @@ renderPath();
 
 // Recursos extras: pesquisa, favoritos, anotações, revisão e preferências.
 const extraState = {
-  bookmarks: readStore("lua-bookmarks", []),
-  notes: readStore("lua-notes", {}),
-  settings: readStore("lua-settings", {accent:"green",font:"normal",motion:true}),
+  bookmarks: Array.isArray(readStore("lua-bookmarks", []))?readStore("lua-bookmarks", []):[],
+  notes: readStore("lua-notes", {})&&typeof readStore("lua-notes", {})==="object"?readStore("lua-notes", {}):{},
+  settings: readStore("lua-settings", {accent:"green",font:"normal",motion:true})&&typeof readStore("lua-settings", {accent:"green",font:"normal",motion:true})==="object"?readStore("lua-settings", {accent:"green",font:"normal",motion:true}):{accent:"green",font:"normal",motion:true},
   review: false
 };
 function safeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch(error){console.warn("Não foi possível salvar:",error);}}
@@ -338,7 +339,7 @@ function setupCodeEditor(){
   if(event.key==="Enter"){
    event.preventDefault();const lineStart=value.lastIndexOf("\n",start-1)+1,indent=(value.slice(lineStart,start).match(/^\s*/)||[""])[0],before=value.slice(lineStart,start).trimEnd();
    const add=/\b(then|do|function)\s*$/.test(before)||/[{[(]\s*$/.test(before)?"    ":"";
-   const remove=/^\s*end\b/.test(value.slice(start))?4:0;
+   const remove=(/^\s*(end|else|elseif|until)\b/.test(value.slice(start))||["end","else","elseif","until"].includes(before.trim()))?4:0;
    editor.setRangeText("\n"+indent.slice(0,Math.max(0,indent.length-remove))+add,start,end,"end");
   }
  });
