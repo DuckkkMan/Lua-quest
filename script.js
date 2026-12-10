@@ -69,6 +69,76 @@ activities:[
 {type:"PREVEJA O RESULTADO",prompt:"Qual texto será exibido?",context:'local energia = 20\nif energia > 20 then\n    print("Cheia")\nelse\n    print("Baixa")\nend',label:"RESULTADO",placeholder:"Digite o texto exibido...",hint:"A condição usa >, não >=. 20 não é maior que 20.",answers:["baixa"],solution:'Baixa',explain:"A condição 20 > 20 é falsa, então o bloco else é executado."},
 {type:"ESCREVA CÓDIGO",prompt:"Escreva uma estrutura que mostre Acesso permitido se nivel for maior ou igual a 5. Caso contrário, mostre Acesso negado.",context:"Use if, else e end.",label:"CÓDIGO LUA",placeholder:"Escreva a estrutura completa...",hint:"A condição é nivel >= 5. Coloque cada print no bloco correto.",answers:['if nivel >= 5 then\n    print("Acesso permitido")\nelse\n    print("Acesso negado")\nend'],solution:'if nivel >= 5 then\n    print("Acesso permitido")\nelse\n    print("Acesso negado")\nend',explain:"if testa a condição, else trata o caso contrário e end fecha a estrutura."},
 {type:"ANALISE A LÓGICA",prompt:"Qual condição deve substituir o espaço para entrar no bloco quando vidas for zero?",context:'if ______ then\n    print("Fim de jogo")\nend',label:"CONDIÇÃO",placeholder:"Digite a condição...",hint:"Você quer verificar igualdade entre vidas e zero.",answers:["vidas == 0"],solution:"vidas == 0",explain:"== verifica igualdade. Quando vidas vale 0, a condição resulta em true."}]}
+
+,{title:"Operadores lógicos",category:"LÓGICA",intro:"Combine condições com and, or e not para construir verificações mais completas.",sections:[
+{heading:"and: as duas condições precisam ser verdadeiras",text:"O operador and só resulta em true quando os dois lados são verdadeiros. Ele é útil quando uma ação exige mais de um requisito.",code:"local temChave = true\nlocal portaAberta = false\nlocal podePassar = temChave and portaAberta",explain:"podePassar só será true se temChave e portaAberta forem true."},
+{heading:"or: basta uma condição",text:"O operador or resulta em true quando pelo menos um dos lados é verdadeiro.",code:"local temPasse = false\nlocal eAdministrador = true\nlocal temAcesso = temPasse or eAdministrador",explain:"Como eAdministrador é true, temAcesso também será true."},
+{heading:"not: inverte o valor",text:"not transforma true em false e false em true.",code:"local bloqueado = false\nlocal liberado = not bloqueado",explain:"Como bloqueado é false, not bloqueado resulta em true."},
+{heading:"Agrupe condições",text:"Use parênteses quando quiser deixar clara a ordem de avaliação de uma expressão lógica."}],
+activities:[
+{type:"PREVEJA O RESULTADO",prompt:"Qual será o valor de resultado?",context:"local resultado = true and false",label:"RESULTADO",placeholder:"Digite true ou false...",hint:"and só resulta em true quando os dois lados são true.",answers:["false"],solution:"false",explain:"Um dos lados é false, então a expressão inteira resulta em false."},
+{type:"ESCREVA CÓDIGO",prompt:"Crie uma variável podeComprar que seja true quando moedas for pelo menos 20 E estoque for maior que zero.",context:"As variáveis moedas e estoque já existem.",label:"CÓDIGO LUA",placeholder:"Declare podeComprar...",hint:"Use >= para o valor mínimo, > para estoque e and para combinar.",answers:["local podeComprar = moedas >= 20 and estoque > 0"],solution:"local podeComprar = moedas >= 20 and estoque > 0",explain:"and exige que as duas comparações sejam verdadeiras."},
+{type:"CORRIJA A EXPRESSÃO",prompt:"A variável precisa ser true quando o jogador NÃO estiver bloqueado. Corrija a expressão.",context:"local podeJogar = not bloqueado",label:"EXPRESSÃO",placeholder:"Escreva a expressão correta...",hint:"A palavra not inverte um boolean. A expressão já mostra a estrutura esperada.",answers:["local podeJogar = not bloqueado"],solution:"local podeJogar = not bloqueado",explain:"not bloqueado será true quando bloqueado for false."}]}
+,{title:"Repetições: while e repeat",category:"LOOPS",intro:"Faça uma tarefa se repetir enquanto uma condição permitir, sem copiar a mesma linha várias vezes.",sections:[
+{heading:"Por que usar loops?",text:"Imagine contar de 1 até 100. Escrever cem comandos print seria trabalhoso. Um loop repete um bloco de código de forma controlada."},
+{heading:"while",text:"while verifica a condição antes de executar o bloco. Se ela for false desde o começo, o bloco não executa nenhuma vez.",code:"local contador = 1\nwhile contador <= 3 do\n    print(contador)\n    contador = contador + 1\nend",explain:"O contador começa em 1. A cada repetição, aumenta. Quando chega a 4, a condição fica falsa e o loop termina."},
+{heading:"repeat ... until",text:"repeat executa o bloco primeiro e verifica a condição no final. Por isso, ele executa pelo menos uma vez.",code:"local contador = 1\nrepeat\n    print(contador)\n    contador = contador + 1\nuntil contador > 3",explain:"A condição de parada é verificada depois do bloco."},
+{heading:"Evite loops infinitos",text:"Se a condição de um while nunca ficar falsa, o programa pode ficar preso repetindo. Garanta que algo dentro do bloco faça a condição avançar."}],
+activities:[
+{type:"PREVEJA O RESULTADO",prompt:"Quais números serão mostrados?",context:"local n = 1\nwhile n <= 3 do\n    print(n)\n    n = n + 1\nend",label:"SEQUÊNCIA",placeholder:"Ex.: 1, 2, 3",hint:"O contador começa em 1 e aumenta 1 depois de cada print.",answers:["1, 2, 3","1 2 3","1\n2\n3"],solution:"1, 2, 3",explain:"O loop imprime 1, depois 2 e 3. Quando n passa a valer 4, ele para."},
+{type:"ESCREVA CÓDIGO",prompt:"Complete um while que mostre os números de 1 até 5.",context:"Use contador como variável. Atualize o contador dentro do loop.",label:"CÓDIGO LUA",placeholder:"Escreva o while completo...",hint:"A condição pode ser contador <= 5. Não esqueça de incrementar e fechar com end.",answers:["local contador = 1\nwhile contador <= 5 do\n    print(contador)\n    contador = contador + 1\nend"],solution:"local contador = 1\nwhile contador <= 5 do\n    print(contador)\n    contador = contador + 1\nend",explain:"O contador aumenta a cada repetição, então a condição eventualmente se torna falsa."},
+{type:"IDENTIFIQUE O PROBLEMA",prompt:"Por que este loop nunca termina?",context:"local n = 1\nwhile n <= 3 do\n    print(n)\nend",label:"EXPLICAÇÃO",placeholder:"Explique o que está faltando...",hint:"Observe o valor de n: ele muda dentro do loop?",answers:["n nunca muda","o contador não aumenta","falta incrementar n","a variável n não é atualizada"],solution:"n = n + 1",explain:"Como n permanece 1, a condição n <= 3 continua verdadeira para sempre. É necessário atualizar n."}]}
+,{title:"Repetição: for",category:"LOOPS",intro:"Use o for numérico quando souber quantas vezes quer repetir uma ação ou qual intervalo percorrer.",sections:[
+{heading:"for numérico",text:"O for numérico recebe um valor inicial, um valor final e, opcionalmente, um passo.",code:"for i = 1, 5 do\n    print(i)\nend",explain:"A variável i percorre 1, 2, 3, 4 e 5. O passo padrão é 1."},
+{heading:"Definindo o passo",text:"O terceiro valor define quanto o contador muda a cada repetição. Pode ser positivo ou negativo.",code:"for i = 0, 10, 2 do\n    print(i)\nend",explain:"O loop mostra 0, 2, 4, 6, 8 e 10."},
+{heading:"Contagem regressiva",text:"Um passo negativo permite contar para trás:",code:"for i = 5, 1, -1 do\n    print(i)\nend",explain:"O contador começa em 5 e diminui até chegar a 1."}],
+activities:[
+{type:"PREVEJA O RESULTADO",prompt:"Quantas vezes o print será executado?",context:"for i = 1, 4 do\n    print(i)\nend",label:"QUANTIDADE",placeholder:"Digite um número...",hint:"Conte os valores de 1 até 4, incluindo os dois limites.",answers:["4","quatro"],solution:"4",explain:"O loop percorre 1, 2, 3 e 4: quatro repetições."},
+{type:"ESCREVA CÓDIGO",prompt:"Escreva um for que mostre os números de 2 até 10, pulando de 2 em 2.",context:"Use o terceiro valor do for para definir o passo.",label:"CÓDIGO LUA",placeholder:"Escreva o loop...",hint:"O início é 2, o fim é 10 e o passo é 2.",answers:["for i = 2, 10, 2 do\n    print(i)\nend"],solution:"for i = 2, 10, 2 do\n    print(i)\nend",explain:"O passo 2 faz o contador avançar de dois em dois."},
+{type:"CORRIJA O LOOP",prompt:"A intenção é contar de 5 até 1. Corrija o passo.",context:"for i = 5, 1, 1 do\n    print(i)\nend",label:"CÓDIGO CORRIGIDO",placeholder:"Reescreva o for...",hint:"Para diminuir o contador, o passo precisa ser negativo.",answers:["for i = 5, 1, -1 do\n    print(i)\nend"],solution:"for i = 5, 1, -1 do\n    print(i)\nend",explain:"O passo -1 diminui o contador a cada repetição."}]}
+,{title:"Funções",category:"REUTILIZAÇÃO",intro:"Agrupe instruções em funções para organizar o programa e reutilizar comportamentos.",sections:[
+{heading:"O que é uma função?",text:"Uma função é um bloco de código que pode ser chamado quando necessário. Em vez de copiar as mesmas instruções, você define o comportamento uma vez.",code:'local function cumprimentar()\n    print("Olá!")\nend\n\ncumprimentar()',explain:"A definição cria a função. A chamada cumprimentar() executa o bloco."},
+{heading:"Parâmetros",text:"Parâmetros são informações recebidas pela função. Eles permitem que a mesma função trabalhe com valores diferentes.",code:'local function cumprimentar(nome)\n    print("Olá, " .. nome)\nend\n\ncumprimentar("Lia")',explain:"nome é um parâmetro. Na chamada, o argumento 'Lia' é recebido por ele."},
+{heading:"return",text:"return envia um valor de volta para quem chamou a função. Isso permite calcular algo e guardar o resultado.",code:"local function dobrar(numero)\n    return numero * 2\nend\n\nlocal resultado = dobrar(4)",explain:"A função retorna 8, que é armazenado em resultado."},
+{heading:"Função não é chamada sozinha",text:"Definir uma função não executa o conteúdo dela. É preciso chamá-la, usando o nome seguido de parênteses."}],
+activities:[
+{type:"ESCREVA CÓDIGO",prompt:"Crie uma função chamada avisar que mostre Pronto! e depois chame essa função.",context:"Use local function e finalize a definição com end.",label:"CÓDIGO LUA",placeholder:"Defina e chame a função...",hint:"Primeiro escreva local function avisar() ... end. Depois escreva avisar().",answers:['local function avisar()\n    print("Pronto!")\nend\n\navisar()'],solution:'local function avisar()\n    print("Pronto!")\nend\n\navisar()',explain:"A função é definida e, na última linha, chamada para executar o print."},
+{type:"ENTENDA O CÓDIGO",prompt:"Qual valor a função retorna?",context:"local function somar(a, b)\n    return a + b\nend\n\nprint(somar(3, 4))",label:"RESULTADO",placeholder:"Digite o valor...",hint:"A função recebe 3 e 4 e retorna a soma.",answers:["7"],solution:"7",explain:"a recebe 3, b recebe 4 e return devolve 3 + 4, que é 7."},
+{type:"ESCREVA CÓDIGO",prompt:"Crie uma função dobro que receba numero e retorne esse valor multiplicado por 2.",context:"Não precisa chamar a função.",label:"CÓDIGO LUA",placeholder:"Escreva a função...",hint:"Use return numero * 2 dentro da função.",answers:["local function dobro(numero)\n    return numero * 2\nend"],solution:"local function dobro(numero)\n    return numero * 2\nend",explain:"O parâmetro recebe o valor enviado e return devolve o dobro."}]}
+,{title:"Tabelas",category:"ESTRUTURAS DE DADOS",intro:"Armazene vários valores em uma única estrutura e acesse cada informação usando chaves.",sections:[
+{heading:"Criando uma tabela",text:"Tabelas são uma das estruturas mais importantes de Lua. Elas podem guardar listas, configurações e objetos organizados por chaves.",code:'local jogador = {nome = "Nina", moedas = 20}\nprint(jogador.nome)',explain:"A tabela jogador possui as chaves nome e moedas. A notação com ponto acessa a chave nome."},
+{heading:"Acessando e alterando",text:"Você pode ler um valor com ponto ou colchetes e também atribuir um novo valor a uma chave.",code:'local item = {nome = "Chave"}\nitem.nome = "Mapa"\nprint(item["nome"])',explain:'A chave nome passa a guardar "Mapa". Colchetes permitem acessar a chave como expressão.'},
+{heading:"Listas",text:"Uma tabela também pode funcionar como lista. Em Lua, os índices de listas normalmente começam em 1.",code:'local frutas = {"maçã", "pera", "uva"}\nprint(frutas[1])',explain:'frutas[1] acessa o primeiro item, "maçã".'},
+{heading:"Cuidado com chaves inexistentes",text:"Se você tentar acessar uma chave que não existe, o resultado será nil. Isso não cria a chave automaticamente."}],
+activities:[
+{type:"ESCREVA CÓDIGO",prompt:"Crie uma tabela jogador com as chaves nome = Ana e nivel = 2.",context:"Use uma tabela com chaves nomeadas.",label:"CÓDIGO LUA",placeholder:"Declare a tabela...",hint:'Use chaves: {nome = "Ana", nivel = 2}.',answers:['local jogador = {nome = "Ana", nivel = 2}',"local jogador = {nome = 'Ana', nivel = 2}"],solution:'local jogador = {nome = "Ana", nivel = 2}',explain:"A tabela guarda dois campos: uma string em nome e um número em nivel."},
+{type:"PREVEJA O RESULTADO",prompt:"Qual valor será exibido?",context:'local cores = {"azul", "verde", "roxo"}\nprint(cores[2])',label:"VALOR",placeholder:"Digite a cor...",hint:"Listas em Lua começam no índice 1.",answers:["verde"],solution:'"verde"',explain:"O índice 2 aponta para o segundo elemento da lista: verde."},
+{type:"ALTERE UMA TABELA",prompt:"Altere a chave moedas da tabela jogador para 50.",context:"local jogador = {nome = \"Ivo\", moedas = 10}",label:"CÓDIGO LUA",placeholder:"Escreva a atribuição...",hint:"Use jogador.moedas = 50.",answers:["jogador.moedas = 50"],solution:"jogador.moedas = 50",explain:"A atribuição substitui o valor atual da chave moedas por 50."}]}
+,{title:"Percorrendo tabelas",category:"ESTRUTURAS DE DADOS",intro:"Use loops para acessar vários itens de uma tabela sem precisar escrever cada índice manualmente.",sections:[
+{heading:"ipairs para listas",text:"ipairs percorre os índices numéricos em sequência, começando em 1, até encontrar uma posição sem valor.",code:'local frutas = {"maçã", "pera", "uva"}\nfor indice, fruta in ipairs(frutas) do\n    print(indice, fruta)\nend',explain:"A cada repetição, indice recebe a posição e fruta recebe o valor daquela posição."},
+{heading:"pairs para chaves",text:"pairs percorre os pares de chave e valor de uma tabela. A ordem não deve ser tratada como garantida.",code:'local dados = {nome = "Bia", nivel = 4}\nfor chave, valor in pairs(dados) do\n    print(chave, valor)\nend',explain:"A cada repetição, chave e valor recebem um par existente na tabela."},
+{heading:"Qual usar?",text:"Para uma lista sequencial, ipairs costuma ser a escolha clara. Para percorrer todas as chaves de uma tabela, use pairs."}],
+activities:[
+{type:"INTERPRETE",prompt:"Quantas vezes o loop executa o print?",context:'local itens = {"A", "B", "C"}\nfor indice, item in ipairs(itens) do\n    print(item)\nend',label:"QUANTIDADE",placeholder:"Digite um número...",hint:"A lista tem três posições preenchidas em sequência.",answers:["3","três"],solution:"3",explain:"ipairs percorre as três posições da lista."},
+{type:"ESCREVA CÓDIGO",prompt:"Escreva um loop que percorra a tabela nomes com ipairs e mostre cada nome.",context:'local nomes = {"Lia", "Noah"}',label:"CÓDIGO LUA",placeholder:"Escreva o for...",hint:"Use for indice, nome in ipairs(nomes) do ... end.",answers:["for indice, nome in ipairs(nomes) do\n    print(nome)\nend","for _, nome in ipairs(nomes) do\n    print(nome)\nend"],solution:"for indice, nome in ipairs(nomes) do\n    print(nome)\nend",explain:"ipairs fornece o índice e o valor de cada item da lista."},
+{type:"ESCOLHA A FUNÇÃO",prompt:"Qual função é mais adequada para percorrer chaves nomeadas como nome, nivel e moedas?",context:"A tabela não é uma lista numérica sequencial.",label:"FUNÇÃO",placeholder:"Digite pairs ou ipairs...",hint:"Você quer percorrer todas as chaves da tabela, não uma sequência numérica.",answers:["pairs"],solution:"pairs",explain:"pairs percorre os pares de chave e valor de uma tabela."}]}
+,{title:"nil e escopo",category:"FUNDAMENTOS",intro:"Entenda valores ausentes e onde uma variável pode ser acessada.",sections:[
+{heading:"O que é nil?",text:"nil representa a ausência de um valor. Uma chave que não existe em uma tabela retorna nil.",code:'local jogador = {nome = "Lia"}\nprint(jogador.pontos)',explain:"Como a chave pontos não foi criada, o acesso retorna nil."},
+{heading:"Variáveis locais",text:"Uma variável declarada com local só pode ser acessada dentro do escopo em que foi criada. Em geral, use local para evitar variáveis globais desnecessárias.",code:"local pontos = 10\ndo\n    local bonus = 5\n    print(pontos + bonus)\nend",explain:"pontos está disponível no bloco interno. bonus existe apenas dentro do bloco do do."},
+{heading:"Verificando se existe",text:"Você pode comparar um valor com nil para verificar se ele está ausente.",code:'if jogador.pontos == nil then\n    print("Ainda sem pontos")\nend',explain:"A comparação verifica se a chave pontos ainda não possui valor."}],
+activities:[
+{type:"PREVEJA O RESULTADO",prompt:"O que jogador.idade retorna?",context:'local jogador = {nome = "Ivo"}\nprint(jogador.idade)',label:"VALOR",placeholder:"Digite o valor...",hint:"A tabela não possui uma chave idade.",answers:["nil"],solution:"nil",explain:"Chaves ausentes em uma tabela retornam nil."},
+{type:"ESCREVA CÓDIGO",prompt:"Escreva uma condição que verifique se personagem.vida é nil.",context:"Use if e end. Não precisa adicionar um print.",label:"CÓDIGO LUA",placeholder:"Escreva a condição...",hint:"Compare com dois sinais de igual e o valor nil.",answers:["if personagem.vida == nil then\nend"],solution:"if personagem.vida == nil then\nend",explain:"A condição será verdadeira quando vida não tiver um valor definido."},
+{type:"IDENTIFIQUE O ESCOPO",prompt:"A variável temporaria pode ser acessada fora do bloco do?",context:"do\n    local temporaria = 10\nend\nprint(temporaria)",label:"RESPOSTA",placeholder:"Responda sim ou não...",hint:"A variável foi declarada como local dentro do bloco do.",answers:["não","nao"],solution:"Não",explain:"Não. O escopo de temporaria termina no end do bloco do."}]}
+,{title:"Primeiros passos no Roblox Luau",category:"ROBLOX",intro:"Conecte os fundamentos de Lua ao Luau, a linguagem usada para programar experiências no Roblox.",sections:[
+{heading:"Lua e Luau",text:"Roblox usa Luau, uma linguagem derivada de Lua 5.1 com recursos e ferramentas próprios. Muitos fundamentos que você aprendeu continuam iguais, mas algumas APIs e recursos são específicos do Roblox."},
+{heading:"Variáveis e serviços",text:"No Roblox, scripts usam serviços para acessar partes do jogo. game:GetService busca um serviço pelo nome.",code:'local Players = game:GetService("Players")\nlocal Workspace = game:GetService("Workspace")',explain:"As variáveis guardam referências aos serviços Players e Workspace."},
+{heading:"Eventos",text:"Eventos permitem reagir a ações ou mudanças. Por exemplo, Players.PlayerAdded é disparado quando um jogador entra no servidor.",code:'local Players = game:GetService("Players")\n\nPlayers.PlayerAdded:Connect(function(player)\n    print(player.Name .. " entrou no jogo")\nend)',explain:"Connect registra uma função que será chamada quando o evento acontecer."},
+{heading:"Servidor e cliente",text:"Scripts de servidor controlam regras importantes e dados confiáveis do jogo. LocalScripts cuidam de interações e interfaces locais. O servidor deve validar ações recebidas do cliente."}],
+activities:[
+{type:"IDENTIFIQUE",prompt:"Qual serviço contém os jogadores conectados à experiência?",context:'local Players = game:GetService("Players")',label:"SERVIÇO",placeholder:"Digite o nome do serviço...",hint:"O próprio nome da variável no exemplo indica o serviço.",answers:["players"],solution:"Players",explain:"O serviço Players permite acessar jogadores e eventos relacionados a eles."},
+{type:"ESCREVA CÓDIGO",prompt:"Escreva a linha que obtém o serviço Workspace usando game:GetService.",context:"Guarde a referência em uma variável local chamada Workspace.",label:"CÓDIGO LUAU",placeholder:"Escreva a declaração...",hint:'Use local Workspace = game:GetService("Workspace").',answers:['local Workspace = game:GetService("Workspace")',"local Workspace = game:GetService('Workspace')"],solution:'local Workspace = game:GetService("Workspace")',explain:"GetService retorna a referência ao serviço Workspace."},
+{type:"ENTENDA A SEGURANÇA",prompt:"Onde deve ficar a validação de uma compra importante enviada pelo jogador?",context:"O cliente pode ser modificado por quem está jogando.",label:"RESPOSTA",placeholder:"Responda servidor ou cliente...",hint:"Não confie em valores enviados pelo dispositivo do jogador.",answers:["servidor"],solution:"Servidor",explain:"O servidor precisa validar preço, saldo e permissões antes de concluir a compra."}]}
 ];
 
 const state={current:0,task:0,completed:JSON.parse(localStorage.getItem("lua-path-completed")||"[]")};
@@ -101,3 +171,118 @@ document.addEventListener("click",async e=>{
  if(action==="next-task")nextTask();
 });
 renderPath();
+
+
+// Recursos extras: pesquisa, favoritos, anotações, revisão e preferências.
+const extraState = {
+  bookmarks: JSON.parse(localStorage.getItem("lua-bookmarks") || "[]"),
+  notes: JSON.parse(localStorage.getItem("lua-notes") || "{}"),
+  settings: JSON.parse(localStorage.getItem("lua-settings") || '{"accent":"green","font":"normal","motion":true}'),
+  review: false
+};
+function safeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch(error){console.warn("Não foi possível salvar:",error);}}
+function applySettings(){
+  document.documentElement.dataset.accent=extraState.settings.accent||"green";
+  document.documentElement.dataset.font=extraState.settings.font||"normal";
+  document.documentElement.dataset.motion=extraState.settings.motion===false?"off":"on";
+  const accentNames={green:"Verde",blue:"Azul",purple:"Roxo"};
+  const accent=$("#setting-accent");if(accent)accent.value=extraState.settings.accent||"green";
+  const font=$("#setting-font");if(font)font.value=extraState.settings.font||"normal";
+  const motion=$("#setting-motion");if(motion)motion.checked=extraState.settings.motion!==false;
+  const name=$("#accent-name");if(name)name.textContent=accentNames[extraState.settings.accent||"green"];
+}
+function addPathTools(){
+  const heading=document.querySelector(".path-heading");
+  if(heading&&!$("#path-search")){
+    const tools=document.createElement("div");tools.className="path-tools";
+    tools.innerHTML='<label class="search-wrap"><span>⌕</span><input id="path-search" type="search" placeholder="Buscar etapa..." autocomplete="off"></label><button class="secondary-button" data-action="review">↻ Revisar etapas</button>';
+    heading.append(tools);
+    $("#path-search").addEventListener("input",filterPath);
+  }
+  if(!$("#path-stats")){
+    const stats=document.createElement("div");stats.id="path-stats";stats.className="path-stats";
+    stats.innerHTML='<div><strong id="stat-lessons">0</strong><span>etapas</span></div><div><strong id="stat-tasks">0</strong><span>atividades</span></div><div><strong id="stat-done">0%</strong><span>concluído</span></div>';
+    $("#path").before(stats);
+  }
+  if(!$("#settings-dialog")){
+    const dialog=document.createElement("div");dialog.id="settings-dialog";dialog.className="modal-backdrop";dialog.hidden=true;
+    dialog.innerHTML='<section class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settings-title"><div class="modal-head"><div><p class="eyebrow">PREFERÊNCIAS</p><h2 id="settings-title">Personalizar o curso</h2></div><button class="icon-button" data-action="close-settings" aria-label="Fechar">×</button></div><label>Cor de destaque<select id="setting-accent"><option value="green">Verde</option><option value="blue">Azul</option><option value="purple">Roxo</option></select></label><label>Tamanho do texto<select id="setting-font"><option value="small">Pequeno</option><option value="normal">Normal</option><option value="large">Grande</option></select></label><label class="switch-row"><span>Reduzir animações</span><input id="setting-motion" type="checkbox" checked></label><p class="settings-note">As preferências e o progresso ficam salvos neste navegador.</p><button class="primary-button full-button" data-action="close-settings">Salvar e fechar</button></section>';
+    document.body.append(dialog);
+  }
+  const topbar=document.querySelector(".topbar");
+  if(topbar&&!$("#settings-open")){const b=document.createElement("button");b.id="settings-open";b.className="settings-open";b.dataset.action="settings";b.textContent="⚙ Opções";topbar.append(b);}
+  const learnContent=$("#learn-content");
+  if(learnContent&&!$("#lesson-notes")){
+    const notes=document.createElement("section");notes.id="lesson-notes";notes.className="notes-panel";
+    notes.innerHTML='<label for="lesson-note">MINHAS ANOTAÇÕES</label><textarea id="lesson-note" placeholder="Anote dúvidas, exemplos ou lembretes desta etapa..."></textarea><span>Salvo automaticamente neste navegador.</span>';
+    learnContent.after(notes);
+  }
+}
+function filterPath(){
+  const q=($("#path-search")?.value||"").trim().toLocaleLowerCase("pt-BR");
+  document.querySelectorAll(".path-node").forEach(node=>{node.hidden=!node.textContent.toLocaleLowerCase("pt-BR").includes(q);});
+  const end=document.querySelector(".path-end");if(end)end.hidden=!!q;
+}
+function refreshExtraStats(){
+  const tasks=lessons.reduce((sum,l)=>sum+l.activities.length,0);
+  if($("#stat-lessons"))$("#stat-lessons").textContent=lessons.length;
+  if($("#stat-tasks"))$("#stat-tasks").textContent=tasks;
+  if($("#stat-done"))$("#stat-done").textContent=Math.round(state.completed.length/lessons.length*100)+"%";
+  if($("#path-search"))filterPath();
+}
+const baseRenderPath=renderPath;
+renderPath=function(){baseRenderPath();refreshExtraStats();};
+function saveNote(){
+  const field=$("#lesson-note");if(!field)return;
+  extraState.notes[state.current]=field.value;
+  safeStore("lua-notes",extraState.notes);
+}
+function renderBookmarkButton(){
+  const heading=document.querySelector(".view-heading");
+  if(!heading)return;
+  let button=$("#bookmark-lesson");
+  if(!button){button=document.createElement("button");button.id="bookmark-lesson";button.className="bookmark-button";heading.append(button);}
+  const saved=extraState.bookmarks.includes(state.current);
+  button.dataset.action="bookmark";button.textContent=saved?"★ Etapa salva":"☆ Salvar etapa";button.setAttribute("aria-pressed",String(saved));
+}
+const baseRenderLearn=renderLearn;
+renderLearn=function(i){baseRenderLearn(i);renderBookmarkButton();if($("#lesson-note"))$("#lesson-note").value=extraState.notes[i]||"";};
+function openSettings(){const modal=$("#settings-dialog");if(!modal)return;modal.hidden=false;applySettings();$("#setting-accent").focus();}
+function closeSettings(){const modal=$("#settings-dialog");if(modal)modal.hidden=true;}
+function startReview(){
+  const available=state.completed.slice();
+  if(!available.length){alert("Conclua pelo menos uma etapa para liberar a revisão.");return;}
+  const index=available[Math.floor(Math.random()*available.length)];
+  state.current=index;state.task=0;extraState.review=true;renderTask();
+  const title=$("#activity-title");if(title)title.textContent="Revisão · "+lessons[index].title;
+}
+function onExtraAction(action){
+ if(action==="settings")openSettings();
+ if(action==="close-settings")closeSettings();
+ if(action==="review")startReview();
+ if(action==="bookmark"){
+   const i=state.current;extraState.bookmarks=extraState.bookmarks.includes(i)?extraState.bookmarks.filter(x=>x!==i):[...extraState.bookmarks,i];
+   safeStore("lua-bookmarks",extraState.bookmarks);renderBookmarkButton();
+ }
+}
+document.addEventListener("click",e=>{
+ const action=e.target.closest("[data-action]")?.dataset.action;
+ if(action)onExtraAction(action);
+ if(e.target.id==="settings-dialog")closeSettings();
+});
+document.addEventListener("input",e=>{
+ if(e.target.id==="lesson-note")saveNote();
+});
+document.addEventListener("change",e=>{
+ if(e.target.id==="setting-accent"){extraState.settings.accent=e.target.value;safeStore("lua-settings",extraState.settings);applySettings();}
+ if(e.target.id==="setting-font"){extraState.settings.font=e.target.value;safeStore("lua-settings",extraState.settings);applySettings();}
+ if(e.target.id==="setting-motion"){extraState.settings.motion=e.target.checked;safeStore("lua-settings",extraState.settings);applySettings();}
+});
+document.addEventListener("keydown",e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key==="Enter"&&!$("#activity-view").hidden){e.preventDefault();document.querySelector('[data-action="check"]').click();}
+ if(e.key==="Escape"){closeSettings();if(!$("#learn-view").hidden||!$("#activity-view").hidden)show("path-view");}
+ if(e.altKey&&e.key.toLowerCase()==="h"&&!$("#activity-view").hidden)document.querySelector('[data-action="hint"]').click();
+});
+applySettings();
+addPathTools();
+refreshExtraStats();
