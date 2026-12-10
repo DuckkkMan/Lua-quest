@@ -1,36 +1,28 @@
 # Lua
 
-Aprenda Lua com uma experiência gamificada: lições curtas, desafios e prática de código.
+Um curso introdutório de programação com Lua, feito para ensinar os conceitos antes de pedir que a pessoa resolva exercícios.
 
-## Estrutura do projeto
+## Estrutura
+- `index.html`: estrutura da página.
+- `style.css`: estilos e layout.
+- `script.js`: conteúdo das aulas, navegação, desafios e progresso.
 
-- `index.html` — estrutura e conteúdo das páginas.
-- `style.css` — aparência, cores, layout e responsividade.
-- `script.js` — navegação, desafios, XP e salvamento do progresso.
+## Executar
+Abra `index.html` em um navegador moderno. Não é necessário instalar dependências nem iniciar um servidor.
 
-## Começar
+## Conteúdo atual
+1. O que é Lua?
+2. Comentários no código.
+3. Variáveis.
+4. Tipos de dados.
+5. Operações matemáticas.
 
-Abra `index.html` no navegador. Não precisa instalar dependências nem iniciar servidor.
+Cada aula contém explicação, exemplos comentados, um desafio para escrever código, dica e exemplo de solução. O progresso fica salvo no navegador.
 
-## O que já existe
+**Nota:** os desafios conferem a resposta escrita, mas o site ainda não possui um interpretador para executar código Lua livremente.
 
-- Dashboard com XP e progresso salvo no navegador.
-- Jornada de aprendizado com trilha de conteúdos.
-- Primeiro desafio interativo sobre `print()`.
-- Mini laboratório que valida a estrutura de um exemplo de código; ainda não executa Lua real.
-- Layout responsivo para desktop e celular.
-
-## Próximos passos
-
-- Adicionar lições completas de variáveis, tipos, condições, loops e funções.
-- Criar exercícios com diferentes formatos.
-- Integrar um runtime Lua no navegador para executar código de verdade.
-- Adicionar perfil e sincronização de progresso quando existir backend.
-
-## Branch principal
-
-As alterações oficiais do projeto devem ser feitas diretamente na branch `main`.
+## Organização
+O projeto é mantido diretamente na branch `main`. HTML, CSS e JavaScript ficam em arquivos separados.
 
 ## Licença
-
-Consulte o arquivo [LICENSE](LICENSE).
+Consulte `LICENSE`.
