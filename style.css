@@ -67,3 +67,9 @@ kbd{font:9px 'DM Mono',monospace;color:#9299a0;background:#292d31;border:1px sol
  .path-unit .path-node:nth-child(3n+2) .node-badge,.path-unit .path-node:nth-child(3n) .node-badge{left:calc(50% + 46px)}
  .path-unit .node-label strong{font-size:12px}
 }
+
+
+/* Blocos de código nos enunciados preservam quebras de linha. */
+.task-context{white-space:pre-wrap;overflow-wrap:anywhere}
+.path-unit-head{position:relative}
+.path-unit-track .path-node:last-child{margin-bottom:7px}
