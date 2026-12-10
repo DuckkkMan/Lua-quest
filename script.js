@@ -286,3 +286,63 @@ document.addEventListener("keydown",e=>{
 applySettings();
 addPathTools();
 refreshExtraStats();
+
+function naturalAnswer(value){
+ return String(value).normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("pt-BR").replace(/[^\\p{L}\\p{N}\\s]/gu," ").replace(/\\s+/g," ").trim();
+}
+function codeAnswer(value){
+ return String(value).replace(/\\r/g,"").split("\\n").map(line=>line.trim().replace(/\\s+/g," ")).join("\\n").trim();
+}
+function editDistance(a,b){
+ const row=Array.from({length:b.length+1},(_,i)=>i);
+ for(let i=1;i<=a.length;i++){let prev=row[0];row[0]=i;for(let j=1;j<=b.length;j++){const old=row[j];row[j]=Math.min(row[j]+1,row[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=old;}}
+ return row[b.length];
+}
+function check(){
+ const t=lessons[state.current].activities[state.task],raw=$("#answer-code").value;
+ const isCode=/CÓDIGO|CODIGO/.test((t.label||"").toUpperCase())||/ESCREVA CÓDIGO|CORRIJA O CÓDIGO/.test(t.type.toUpperCase())||t.answers.some(x=>x.includes("\\n")||/\\b(local|print|if|for|while|function|game:GetService)\\b/.test(x));
+ const answer=isCode?codeAnswer(raw):naturalAnswer(raw);
+ const accepted=t.answers.map(x=>isCode?codeAnswer(x):naturalAnswer(x));
+ const correct=accepted.some(target=>{
+  if(isCode)return answer===target;
+  if(answer===target)return true;
+  const limit=target.length<12?1:target.length<28?2:Math.max(2,Math.floor(target.length*.08));
+  return !!answer&&editDistance(answer,target)<=limit;
+ });
+ const fb=$("#feedback");fb.hidden=false;
+ if(correct){fb.className="feedback success";fb.textContent="Resposta correta! "+t.explain;$("#solution-button").hidden=true;$("#continue-button").hidden=false;$("#activity-progress-fill").style.width=((state.task+1)/lessons[state.current].activities.length*100)+"%";}
+ else{fb.className="feedback error";fb.textContent=isCode?"Ainda não. Confira os símbolos e a estrutura do código. Espaços e indentação não precisam ficar idênticos.":"Quase! Pequenos erros de digitação são aceitos; confira a ideia e tente novamente.";$("#solution-button").hidden=false;}
+}
+function setupCodeEditor(){
+ const editor=$("#answer-code");if(!editor||editor.dataset.editorReady)return;
+ editor.dataset.editorReady="true";
+ const help=document.createElement("div");help.className="editor-help";
+ help.innerHTML="<span>Tab: indentação</span><span>Enter: próxima linha organizada</span><span>() [] {} e aspas: fechamento automático</span>";
+ editor.after(help);
+ editor.addEventListener("keydown",event=>{
+  const tick=String.fromCharCode(96),pairs={"(":")","[":"]","{":"}","\\"":"\\"","'":"'"};pairs[tick]=tick;
+  const start=editor.selectionStart,end=editor.selectionEnd,value=editor.value,selected=value.slice(start,end);
+  if(Object.prototype.hasOwnProperty.call(pairs,event.key)){
+   event.preventDefault();const close=pairs[event.key];editor.setRangeText(selected?event.key+selected+close:event.key+close,start,end,"select");
+   editor.setSelectionRange(start+1,start+1+selected.length);return;
+  }
+  if([")","]","}","\\"","'"].includes(event.key)&&value[start]===event.key){event.preventDefault();editor.setSelectionRange(start+1,start+1);return;}
+  if(event.key===tick&&value[start]===tick){event.preventDefault();editor.setSelectionRange(start+1,start+1);return;}
+  if(event.key==="Tab"){
+   event.preventDefault();
+   if(event.shiftKey){const lineStart=value.lastIndexOf("\\n",start-1)+1,before=value.slice(lineStart,start);if(before.startsWith("    "))editor.setRangeText("",lineStart,lineStart+4,"start");else if(before.startsWith("\\t"))editor.setRangeText("",lineStart,lineStart+1,"start");}
+   else if(start!==end){const lineStart=value.lastIndexOf("\\n",start-1)+1,block=value.slice(lineStart,end).replace(/^/gm,"    ");editor.setRangeText(block,lineStart,end,"select");}
+   else editor.setRangeText("    ",start,end,"end");
+   return;
+  }
+  if(event.key==="Enter"){
+   event.preventDefault();const lineStart=value.lastIndexOf("\\n",start-1)+1,indent=(value.slice(lineStart,start).match(/^\\s*/)||[""])[0],before=value.slice(lineStart,start).trimEnd();
+   const add=/\\b(then|do|function)\\s*$/.test(before)||/[{[(]\\s*$/.test(before)?"    ":"";
+   const remove=/^\\s*end\\b/.test(value.slice(start))?4:0;
+   editor.setRangeText("\\n"+indent.slice(0,Math.max(0,indent.length-remove))+add,start,end,"end");
+  }
+ });
+}
+const originalRenderTaskForEditor=renderTask;
+renderTask=function(){originalRenderTaskForEditor();setupCodeEditor();};
+setupCodeEditor();
