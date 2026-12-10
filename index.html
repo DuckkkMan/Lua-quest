@@ -1,57 +1,34 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10131d">
-<title>Lua — Aprenda programando</title>
-<link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f5ef">
+<title>Lua — Aprenda programação do zero</title><link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
 </head>
-<body>
-<div class="app">
+<body><div class="layout">
 <aside class="sidebar">
-  <div class="brand"><div class="brand-mark">λ</div><div class="brand-name">lua<span>.</span></div></div>
-  <div class="nav-label">APRENDER</div>
-  <nav class="nav">
-    <button class="active" data-view="home"><span class="ico">⌂</span>Início</button>
-    <button data-view="path"><span class="ico">⌁</span>Jornada</button>
-    <button data-view="practice"><span class="ico">⌘</span>Praticar</button>
-  </nav>
-  <div class="side-bottom"><strong>💡 Dica do dia</strong><p>Programar é resolver problemas um passo de cada vez. Continue praticando!</p><button class="mini-btn" data-go="practice">Fazer desafio →</button></div>
+<a class="brand" href="#" data-action="home"><span class="brand-symbol">λ</span><span>lua<span class="brand-dot">.</span></span></a>
+<p class="side-caption">SEU CURSO</p><nav id="lesson-nav" class="lesson-nav" aria-label="Aulas"></nav>
+<div class="sidebar-bottom"><span class="progress-label">SEU PROGRESSO</span><div class="progress-track"><span id="progress-fill"></span></div><p id="progress-text">0 de 5 aulas concluídas</p></div>
 </aside>
 <main class="main">
-<header class="topbar"><div><div class="eyebrow">SUA AVENTURA EM LUA</div><h1 id="page-title">Bom te ver por aqui!</h1></div><div class="profile"><div class="stat-pill">⚡ <span id="top-xp">0</span> XP</div><div class="stat-pill">🔥 <span id="top-streak">1</span></div><div class="avatar">🧑‍💻</div></div></header>
-<section class="view active" id="home">
-  <div class="welcome"><div class="welcome-copy"><div class="eyebrow">PEQUENOS PASSOS, GRANDES PROJETOS</div><h2>Seu próximo nível começa aqui.</h2><p>Aprenda Lua com desafios rápidos, pratique de verdade e construa sua confiança linha por linha.</p><button class="primary" data-go="path">Continuar jornada&nbsp; →</button></div><div class="mascot">🐸</div></div>
-  <div class="stats">
-    <div class="stat-card"><div class="stat-icon">⚡</div><div><small>Experiência</small><strong><span id="xp">0</span> XP</strong></div></div>
-    <div class="stat-card"><div class="stat-icon">🎯</div><div><small>Lições concluídas</small><strong id="done">0 / 6</strong></div></div>
-    <div class="stat-card"><div class="stat-icon">🔥</div><div><small>Sequência atual</small><strong>1 dia</strong></div></div>
-  </div>
-  <div class="section-head"><h3>Continue aprendendo</h3><span>Seu progresso fica salvo neste navegador</span></div>
-  <div class="grid-two">
-    <div class="card"><div class="lesson-row"><div class="lesson-icon">🧩</div><div class="lesson-info"><strong>Fundamentos de Lua</strong><small>Variáveis, valores e o primeiro código</small><div class="progress-track"><i id="progress" style="width:0%"></i></div></div><span class="tag" id="progress-label">0%</span></div><div class="lesson-row"><div class="lesson-icon">🛠️</div><div class="lesson-info"><strong>Prática guiada</strong><small>Resolva seu primeiro desafio</small></div><button class="ghost" data-go="practice">Abrir</button></div></div>
-    <div class="card"><div class="eyebrow">MISSÃO RÁPIDA</div><h3 style="font:700 18px 'Space Grotesk';margin:10px 0 5px">O que o print faz?</h3><p style="font-size:12px;color:var(--muted);line-height:1.5">Descubra como mostrar informações no console.</p><button class="primary" data-go="practice">Começar missão →</button></div>
-  </div>
+<header class="topbar"><button class="mobile-brand" data-action="home">λ lua.</button><span class="top-note">UM PASSO DE CADA VEZ.</span><button class="reset-button" data-action="reset" title="Apagar progresso">Reiniciar curso</button></header>
+<section id="home-view" class="home-view">
+<div class="home-kicker">CURSO GRATUITO · INICIANTE</div><h1>Aprenda a programar.<br><span>Comece com Lua.</span></h1>
+<p class="home-description">Sem atalhos e sem decorar respostas. Você vai entender o que cada linha faz, experimentar exemplos e escrever seus primeiros códigos.</p>
+<button class="start-button" data-action="start">Começar a primeira aula <span>→</span></button>
+<div class="home-rule"></div><div class="home-details"><div><strong>05</strong><span>aulas iniciais</span></div><div><strong>Do zero</strong><span>sem conhecimento prévio</span></div><div><strong>Lua</strong><span>base para aprender Roblox depois</span></div></div>
+<div class="home-note"><span class="note-mark">i</span><p>Este é o começo do curso. A ideia é construir uma base bem explicada antes de avançar para assuntos mais difíceis.</p></div>
 </section>
-<section class="view" id="path">
-  <div class="section-head" style="margin-top:0"><div><div class="eyebrow">MAPA DE APRENDIZADO</div><h3 style="font-size:25px;margin-top:6px">Sua jornada em Lua</h3></div><span>6 etapas</span></div>
-  <div class="path-grid">
-    <article class="card unit"><div class="unit-top"><span class="unit-emoji">🌱</span><span class="tag">INICIANTE</span></div><h3>Primeiros passos</h3><p>Conheça Lua, comandos, variáveis e tipos de dados.</p><div class="unit-footer"><span class="tag" id="unit-1-status">DISPONÍVEL</span><button class="ghost" data-lesson="0">Estudar →</button></div></article>
-    <article class="card unit"><div class="unit-top"><span class="unit-emoji">🔀</span><span class="tag">LÓGICA</span></div><h3>Tomando decisões</h3><p>Aprenda condições, comparações e caminhos diferentes.</p><div class="unit-footer"><span class="tag">EM BREVE</span><span>🔒</span></div></article>
-    <article class="card unit"><div class="unit-top"><span class="unit-emoji">🔁</span><span class="tag">REPETIÇÃO</span></div><h3>Loops e tabelas</h3><p>Repita ações e organize várias informações.</p><div class="unit-footer"><span class="tag">EM BREVE</span><span>🔒</span></div></article>
-    <article class="card unit"><div class="unit-top"><span class="unit-emoji">⚙️</span><span class="tag">FUNÇÕES</span></div><h3>Peças reutilizáveis</h3><p>Crie funções, use parâmetros e retorne valores.</p><div class="unit-footer"><span class="tag">EM BREVE</span><span>🔒</span></div></article>
-    <article class="card unit"><div class="unit-top"><span class="unit-emoji">🧱</span><span class="tag">ROBLOX</span></div><h3>Lua no Roblox</h3><p>Explore Instances, propriedades, eventos e serviços.</p><div class="unit-footer"><span class="tag">EM BREVE</span><span>🔒</span></div></article>
-    <article class="card unit"><div class="unit-top"><span class="unit-emoji">🚀</span><span class="tag">PROJETOS</span></div><h3>Construtor de sistemas</h3><p>Junte tudo para criar sistemas completos.</p><div class="unit-footer"><span class="tag">EM BREVE</span><span>🔒</span></div></article>
-  </div>
-  <div class="section-head"><h3>Primeira unidade</h3><span>3 lições curtas</span></div><div class="lesson-list" id="lesson-list"></div>
+<section id="lesson-view" class="lesson-view" hidden>
+<div class="lesson-topline"><span id="lesson-number">AULA 01</span><span id="lesson-category">PRIMEIROS PASSOS</span></div>
+<div class="lesson-heading"><div><h1 id="lesson-title"></h1><p id="lesson-intro"></p></div><span id="lesson-status" class="lesson-status">NÃO CONCLUÍDA</span></div>
+<article id="lesson-content" class="lesson-content"></article>
+<section class="practice-box"><div class="practice-kicker">AGORA É SUA VEZ</div><h2 id="challenge-title">Pratique o que aprendeu</h2><p id="challenge-prompt"></p>
+<label class="editor-label" for="answer-code">SEU CÓDIGO</label><textarea id="answer-code" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Escreva seu código aqui..."></textarea>
+<div class="practice-actions"><button class="text-button" data-action="hint">Preciso de uma dica</button><button class="check-button" data-action="check">Conferir resposta</button></div>
+<div id="hint-box" class="hint-box" hidden></div><div id="feedback" class="feedback" hidden></div><button id="solution-button" class="solution-button" data-action="solution" hidden>Ver um exemplo de resposta</button><pre id="solution-box" class="solution-box" hidden></pre>
 </section>
-<section class="view" id="practice">
-  <div class="exercise"><button class="back" data-go="home">← Voltar</button><div class="exercise-head"><div><div class="eyebrow">DESAFIO 01 · FUNDAMENTOS</div><h2>Uma linha de cada vez</h2></div><span class="tag">+20 XP</span></div>
-  <div class="card"><div class="eyebrow">ENTENDA O CÓDIGO</div><p class="question">Qual comando usamos em Lua para exibir uma mensagem no console?</p><div class="codebox"><span class="fn">print</span>(<span style="color:#f2cf83">"Olá, mundo!"</span>)</div><div class="answers" id="answers"><button class="answer" data-answer="local">local</button><button class="answer" data-answer="print">print</button><button class="answer" data-answer="return">return</button><button class="answer" data-answer="require">require</button></div><div class="feedback" id="feedback"></div><div class="exercise-actions"><button class="primary" id="check-answer">Verificar resposta</button></div></div>
-  <div class="card" style="margin-top:14px"><div class="eyebrow">MINI LABORATÓRIO</div><p style="font-size:13px;color:var(--muted)">Escreva uma linha que mostre seu nome. Este mini laboratório confere a estrutura do código, mas ainda não executa Lua real.</p><textarea class="editor" id="code-input" spellcheck="false">print("Henrix")</textarea><div class="output" id="output">▶ Aguardando seu código...</div><div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="ghost" id="run-code">Verificar código</button></div></div>
-  </div>
+<div class="lesson-footer"><button class="previous-button" data-action="previous">← Aula anterior</button><button class="next-button" data-action="complete">Concluir aula e continuar →</button></div>
 </section>
-</main></div><div class="toast" id="toast"></div>
-<script src="script.js" defer></script>
-</body></html>
+<footer class="site-footer">Lua é um projeto de aprendizado feito para estudar programação com calma.</footer>
+</main></div></body></html>
