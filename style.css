@@ -23,3 +23,10 @@
 kbd{font:9px 'DM Mono',monospace;color:#9299a0;background:#292d31;border:1px solid #3b4045;border-radius:4px;padding:3px 5px;margin-left:4px}
 .path-node[hidden]{display:none!important}
 @media(max-width:600px){.topbar{gap:6px}.settings-open{font-size:10px;padding:7px 8px}.reset-button{font-size:9px}.path-tools{flex-direction:column}.search-wrap{max-width:none;width:100%}.secondary-button{width:100%}.path-stats{margin-top:10px}.path-stats div{padding:10px 4px}.path-stats strong{font-size:15px}}
+
+/* Editor de código */
+.editor-help{display:flex;flex-wrap:wrap;gap:7px 16px;margin:9px 2px 0;color:#858c92;font:10px 'DM Mono',monospace;line-height:1.6}
+.editor-help span{display:inline-flex;align-items:center}
+#answer-code{tab-size:4;-moz-tab-size:4;white-space:pre;overflow-wrap:normal;overflow-x:auto}
+#answer-code::selection{background:#466b35;color:#fff}
+@media(max-width:600px){.editor-help{gap:5px 10px;font-size:9px}.editor-help span:last-child{width:100%}}
