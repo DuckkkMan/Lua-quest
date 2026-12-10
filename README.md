@@ -1,21 +1,30 @@
 # Lua
 
-Curso interativo em português para aprender fundamentos de programação com Lua, com uma trilha visual de etapas.
+Curso interativo em português para aprender fundamentos de programação com Lua e dar os primeiros passos em Roblox Luau.
 
-## Como usar
-Abra `index.html` em um navegador moderno. Não é necessário instalar dependências nem iniciar um servidor.
+## Como executar
+Abra `index.html` em um navegador moderno. O curso não exige instalação nem servidor.
 
-## Estrutura
-- `index.html`: estrutura da interface.
-- `style.css`: visual escuro, responsivo e componentes da trilha.
-- `script.js`: conteúdo, navegação, exercícios e salvamento do progresso.
+## Arquivos
+- `index.html`: estrutura e telas.
+- `style.css`: tema escuro, layout responsivo, componentes e preferências visuais.
+- `script.js`: conteúdo das aulas, exercícios, progresso e recursos interativos.
 
-## Como o curso funciona
-Cada etapa é dividida em duas partes:
-1. **Aprender:** explicações, exemplos de código e comentários sobre o que acontece.
-2. **Atividades:** três desafios separados do conteúdo, com escrita de código, interpretação, previsão de resultado e correção de erros.
+## Organização do curso
+Cada etapa tem duas partes separadas:
+1. **Aprender:** explicações, exemplos e comentários sobre o código.
+2. **Atividades:** três desafios com interpretação, previsão de resultado, escrita e correção de código.
 
-É necessário concluir as atividades de uma etapa para liberar a próxima. O progresso fica salvo no navegador.
+A próxima etapa é liberada após concluir as atividades da etapa atual.
+
+## Recursos
+- Caminho visual com etapas bloqueadas e concluídas.
+- Pesquisa de etapas.
+- Revisão aleatória de etapas já concluídas.
+- Favoritar etapas e guardar anotações por aula.
+- Preferências de cor de destaque, tamanho do texto e animações.
+- Progresso e preferências salvos no navegador.
+- Atalhos: `Ctrl + Enter` para conferir, `Alt + H` para dica e `Esc` para voltar/fechar opções.
 
 ## Conteúdo
 1. Conhecendo a programação
@@ -26,9 +35,20 @@ Cada etapa é dividida em duas partes:
 6. Juntando textos
 7. Comparações
 8. Tomando decisões: if e else
+9. Operadores lógicos
+10. Repetições: while e repeat
+11. Repetição: for
+12. Funções
+13. Tabelas
+14. Percorrendo tabelas
+15. nil e escopo
+16. Primeiros passos no Roblox Luau
 
-## Limitação atual
-As atividades verificam respostas esperadas; o site ainda não executa código Lua livremente em um interpretador. As respostas aceitas são comparadas com o que foi digitado, então algumas soluções equivalentes podem não ser reconhecidas.
+## Limitação do avaliador
+As atividades comparam a resposta com alternativas cadastradas. O site ainda não executa código Lua livremente nem reconhece todas as soluções equivalentes. Em alguns desafios de texto, respostas diferentes podem não ser aceitas mesmo quando a ideia está correta.
+
+## Privacidade
+O progresso, as preferências, os favoritos e as anotações são armazenados localmente no navegador por meio de `localStorage`. Não há conta nem envio desses dados para um servidor.
 
 ## Licença
 Consulte `LICENSE`.
