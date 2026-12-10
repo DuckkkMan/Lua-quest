@@ -30,3 +30,40 @@ kbd{font:9px 'DM Mono',monospace;color:#9299a0;background:#292d31;border:1px sol
 #answer-code{tab-size:4;-moz-tab-size:4;white-space:pre;overflow-wrap:normal;overflow-x:auto}
 #answer-code::selection{background:#466b35;color:#fff}
 @media(max-width:600px){.editor-help{gap:5px 10px;font-size:9px}.editor-help span:last-child{width:100%}}
+
+
+/* Caminho em unidades: leitura clara, ritmo de curso e adaptação mobile */
+.path{max-width:680px;align-items:stretch;gap:18px}
+.path:before{display:none}
+.path-unit{position:relative;background:linear-gradient(145deg,#1a1d20,#17191c);border:1px solid #30353a;border-radius:15px;padding:18px 18px 8px;margin:0 0 4px;overflow:hidden}
+.path-unit:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--green);opacity:.75}
+.path-unit-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 5px 14px;border-bottom:1px solid #30353a}
+.path-unit-kicker{font:10px 'DM Mono',monospace;letter-spacing:1.2px;color:var(--green)}
+.path-unit-head h2{margin:5px 0 0;font:600 18px 'Space Grotesk';letter-spacing:-.3px}
+.path-unit-count{font:11px 'DM Mono',monospace;color:var(--muted);background:#25292d;padding:6px 9px;border-radius:6px}
+.path-unit-track{position:relative;display:flex;flex-direction:column;align-items:center;padding:15px 0 5px}
+.path-unit-track:before{content:"";position:absolute;top:25px;bottom:40px;left:50%;width:7px;transform:translateX(-50%);background:repeating-linear-gradient(to bottom,#353a3f 0 12px,#25292d 12px 22px);border-radius:10px}
+.path-unit .path-node{margin:5px 0 16px;min-height:112px}
+.path-unit .node-button{width:65px;height:65px;font-size:23px}
+.path-unit .node-label{margin-top:12px}
+.path-unit .node-label strong{max-width:min(440px,80vw);font-size:13px}
+.path-unit .node-badge{left:calc(50% + 53px)}
+.path-unit .path-node:nth-child(3n+2){transform:translateX(-54px)}
+.path-unit .path-node:nth-child(3n){transform:translateX(54px)}
+.path-unit .path-node:nth-child(3n+2) .node-badge,.path-unit .path-node:nth-child(3n) .node-badge{left:calc(50% + 53px)}
+.node-button:focus-visible{outline:3px solid #fff;outline-offset:5px}
+.path-unit .node-button:disabled{opacity:.78}
+.lesson-content section{padding-bottom:5px}
+.lesson-content section+section{border-top:1px solid #292d31;padding-top:22px}
+.lesson-content .example pre{overflow-x:auto}
+@media(max-width:600px){
+ .path{gap:12px}
+ .path-unit{padding:15px 10px 6px}
+ .path-unit-head h2{font-size:16px}
+ .path-unit .path-node:nth-child(3n+2){transform:translateX(-42px)}
+ .path-unit .path-node:nth-child(3n){transform:translateX(42px)}
+ .path-unit .node-button{width:59px;height:59px}
+ .path-unit .node-badge{left:calc(50% + 46px);font-size:8px}
+ .path-unit .path-node:nth-child(3n+2) .node-badge,.path-unit .path-node:nth-child(3n) .node-badge{left:calc(50% + 46px)}
+ .path-unit .node-label strong{font-size:12px}
+}
