@@ -14,6 +14,24 @@
   <div class="top-progress"><span id="top-progress-label">0% concluído</span><div class="top-track"><span id="top-progress-fill"></span></div></div>
   <button class="reset-button" data-action="reset">Reiniciar progresso</button>
 </header>
+
+<aside id="study-sidebar" class="study-sidebar" aria-label="Ferramentas de estudo">
+  <div class="sidebar-brand"><span class="sidebar-symbol">λ</span><div><strong>Central de estudo</strong><small>CONSULTA RÁPIDA</small></div><button class="sidebar-toggle" data-action="sidebar-toggle" aria-label="Recolher barra">‹</button></div>
+  <div class="sidebar-section-title">FERRAMENTAS</div>
+  <nav class="sidebar-nav">
+    <button class="sidebar-tab active" data-side-tab="dictionary"><span>⌕</span>Dicionário Lua</button>
+    <button class="sidebar-tab" data-side-tab="basics"><span>▦</span>Conceitos principais</button>
+    <button class="sidebar-tab" data-side-tab="roblox"><span>◇</span>Guia Roblox</button>
+    <button class="sidebar-tab" data-side-tab="shortcuts"><span>⌨</span>Atalhos</button>
+    <button class="sidebar-tab" data-side-tab="bookmarks"><span>☆</span>Etapas favoritas</button>
+  </nav>
+  <div class="sidebar-divider"></div>
+  <div class="sidebar-panel-head"><strong id="sidebar-panel-title">Dicionário Lua</strong><span id="sidebar-item-count">0 termos</span></div>
+  <label class="sidebar-search"><span>⌕</span><input id="sidebar-search" type="search" placeholder="Buscar termo..." autocomplete="off"></label>
+  <div id="sidebar-content" class="sidebar-content" aria-live="polite"></div>
+  <div class="sidebar-foot"><span class="sidebar-status-dot"></span>Disponível durante as aulas</div>
+</aside>
+
 <main class="app">
   <section id="path-view" class="path-view">
     <div class="path-heading"><p class="eyebrow">SEU CAMINHO</p><h1>Aprenda Lua,<br><span>passo a passo.</span></h1><p>Estude a teoria, pratique com desafios e avance no seu ritmo. Cada etapa libera a próxima.</p></div>
