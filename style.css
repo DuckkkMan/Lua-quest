@@ -83,3 +83,17 @@ kbd{font:9px 'DM Mono',monospace;color:#9299a0;background:#292d31;border:1px sol
 .study-sidebar.collapsed{width:62px;padding-left:10px;padding-right:10px}.study-sidebar.collapsed .sidebar-brand div,.study-sidebar.collapsed .sidebar-section-title,.study-sidebar.collapsed .sidebar-nav,.study-sidebar.collapsed .sidebar-divider,.study-sidebar.collapsed .sidebar-panel-head,.study-sidebar.collapsed .sidebar-search,.study-sidebar.collapsed .sidebar-content,.study-sidebar.collapsed .sidebar-foot{display:none}.study-sidebar.collapsed .sidebar-brand{justify-content:center;padding:0}.study-sidebar.collapsed .sidebar-toggle{position:absolute;top:22px;right:5px;width:20px;height:22px;font-size:15px}.study-sidebar.collapsed+.app{margin-left:62px}
 @media(max-width:700px){.study-sidebar{top:62px;width: min(285px,86vw);transform:translateX(-100%);box-shadow:12px 0 35px #0008}.study-sidebar.mobile-open{transform:translateX(0)}.study-sidebar.collapsed{width:min(285px,86vw)}.study-sidebar.collapsed .sidebar-brand div,.study-sidebar.collapsed .sidebar-section-title,.study-sidebar.collapsed .sidebar-nav,.study-sidebar.collapsed .sidebar-divider,.study-sidebar.collapsed .sidebar-panel-head,.study-sidebar.collapsed .sidebar-search,.study-sidebar.collapsed .sidebar-content,.study-sidebar.collapsed .sidebar-foot{display:flex}.study-sidebar.collapsed .sidebar-section-title,.study-sidebar.collapsed .sidebar-nav,.study-sidebar.collapsed .sidebar-divider,.study-sidebar.collapsed .sidebar-panel-head,.study-sidebar.collapsed .sidebar-search,.study-sidebar.collapsed .sidebar-content,.study-sidebar.collapsed .sidebar-foot{display:block}.study-sidebar.collapsed .sidebar-brand{justify-content:flex-start}.study-sidebar.collapsed .sidebar-toggle{position:static;margin-left:auto}.app,.study-sidebar.collapsed+.app{margin-left:auto}.topbar{padding-left:16px}.sidebar-mobile-open{display:inline-flex!important}}
 .sidebar-mobile-open{display:none;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:8px;padding:7px 10px;font-size:11px}
+
+
+/* Ajustes corretivos da barra: preservar a área de conteúdo e a navegação */
+@media(min-width:701px){
+ .app{width:calc(100% - 238px);max-width:1000px;margin-left:238px;margin-right:auto}
+ .study-sidebar.collapsed~.app{width:calc(100% - 62px);margin-left:62px}
+ .topbar{padding-left:24px;padding-right:24px}
+}
+@media(max-width:700px){
+ .app{width:100%;margin:0 auto;padding-left:19px;padding-right:19px}
+ .topbar{padding-left:12px;padding-right:12px}
+ .sidebar-mobile-open{display:inline-flex!important;align-items:center;justify-content:center}
+ .study-sidebar{z-index:30}
+}
