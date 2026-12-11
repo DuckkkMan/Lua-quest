@@ -604,3 +604,93 @@ renderPath = function(){
  refreshExtraStats();
 };
 renderPath();
+
+
+/* Central de estudo: dicionário e referências rápidas */
+const sidebarEntries = {
+ dictionary:[
+  ["local","Declara uma variável com escopo local.","local moedas = 100"],
+  ["print()","Mostra um valor no Output. Útil para testar e depurar.","print("Olá")"],
+  ["nil","Representa ausência de valor. Não é o mesmo que false.","local alvo = nil"],
+  ["boolean","Tipo lógico com apenas true ou false.","local ativo = true"],
+  ["string","Texto escrito entre aspas simples ou duplas.","local nome = "Lumon""],
+  ["number","Tipo usado para números inteiros e decimais.","local dano = 25"],
+  ["table","Estrutura versátil para guardar listas e pares chave-valor.","local itens = {}"],
+  ["function","Bloco reutilizável de código que pode receber parâmetros.","local function somar(a, b) return a + b end"],
+  ["return","Encerra uma função e pode devolver um resultado.","return preco * quantidade"],
+  ["if / elseif / else","Executa blocos diferentes conforme condições.","if moedas >= 50 then ... end"],
+  ["for","Repetição com quantidade ou sequência definida.","for i = 1, 5 do print(i) end"],
+  ["while","Repete enquanto uma condição continuar verdadeira.","while ativo do ... end"],
+  ["pairs()","Percorre pares chave-valor de uma tabela.","for chave, valor in pairs(dados) do"],
+  ["ipairs()","Percorre uma sequência numérica de uma tabela, em ordem.","for i, item in ipairs(itens) do"],
+  ["require()","Carrega e retorna o valor de um ModuleScript.","local Config = require(modulo)"],
+  ["Connect()","Conecta uma função a um evento.","botao.Activated:Connect(function() end)"],
+  ["WaitForChild()","Espera um filho com determinado nome aparecer.","local pasta = game:WaitForChild("Pasta")"],
+  ["Clone()","Cria uma cópia de uma instância.","local copia = modelo:Clone()"],
+  ["Parent","Define o objeto-pai na hierarquia do Explorer.","parte.Parent = workspace"],
+  ["Vector3.new()","Cria um vetor com componentes X, Y e Z.","Vector3.new(0, 5, 0)"]
+ ],
+ basics:[
+  ["Variável","Nome que aponta para um valor. Prefira local quando não precisar de escopo global.","local nivel = 3"],
+  ["Condição","Decisão baseada em uma expressão verdadeira ou falsa.","if nivel >= 5 then ... end"],
+  ["Loop","Estrutura que repete instruções. Escolha for ou while conforme a regra.","for i = 1, 10 do ... end"],
+  ["Função","Agrupa instruções para reutilizar uma tarefa.","local function curar() ... end"],
+  ["Parâmetro","Valor recebido pela função na chamada.","local function darDano(alvo, dano) end"],
+  ["Tabela","Coleção que pode funcionar como lista, dicionário ou registro.","local jogador = {Nome = "Ana", Nivel = 4}"],
+  ["Índice","Posição numérica de um item em uma lista Lua; começa em 1.","local primeiro = itens[1]"],
+  ["Escopo","Região do código onde uma variável pode ser acessada.","local saldo = 10"],
+  ["Evento","Aviso de que algo aconteceu, ao qual uma função pode reagir.","parte.Touched:Connect(function(hit) end)"],
+  ["Depuração","Processo de encontrar e corrigir a causa de um erro.","print(valor); confira o Output"]
+ ],
+ roblox:[
+  ["Workspace","Serviço que contém objetos do mundo 3D.","workspace"],
+  ["ReplicatedStorage","Armazena objetos replicados para servidor e clientes.","game:GetService("ReplicatedStorage")"],
+  ["ServerScriptService","Local recomendado para scripts de lógica do servidor.","game:GetService("ServerScriptService")"],
+  ["ServerStorage","Armazena objetos que só o servidor deve acessar.","game:GetService("ServerStorage")"],
+  ["Players","Serviço que gerencia os jogadores conectados.","game:GetService("Players")"],
+  ["Script","Executa lógica no servidor, conforme seu local e configuração.","Script"],
+  ["LocalScript","Executa no cliente em locais permitidos.","LocalScript"],
+  ["ModuleScript","Módulo reutilizável carregado com require().","require(caminhoDoModulo)"],
+  ["RemoteEvent","Comunicação de eventos entre cliente e servidor; valide no servidor.","evento:FireServer(dado)"],
+  ["Humanoid","Controla características de personagens com humanoid.","modelo:FindFirstChildOfClass("Humanoid")"],
+  ["ProximityPrompt","Interação contextual com objetos do mundo.","prompt.Triggered:Connect(function(player) end)"],
+  ["CFrame","Representa posição e rotação no espaço 3D.","parte.CFrame = CFrame.new(0, 4, 0)"],
+  ["Anchored","Impede que a física mova a peça.","parte.Anchored = true"],
+  ["Touched","Evento disparado quando uma peça toca outra.","parte.Touched:Connect(function(hit) end)"]
+ ],
+ shortcuts:[
+  ["Ctrl + Enter","Conferir a resposta durante uma atividade.","Atalho do Lua Quest"],
+  ["Alt + H","Mostrar a dica da atividade atual.","Atalho do Lua Quest"],
+  ["Esc","Voltar ao caminho ou fechar configurações.","Atalho do Lua Quest"],
+  ["Tab","Indentar no editor de código da atividade.","Editor de respostas"],
+  ["Shift + Tab","Remover um nível de indentação.","Editor de respostas"],
+  ["Auto-pares","Parênteses, colchetes, chaves e aspas são fechados automaticamente.","Editor de respostas"]
+ ],
+ bookmarks:[]
+};
+const sidebarTitles={dictionary:"Dicionário Lua",basics:"Conceitos principais",roblox:"Guia Roblox",shortcuts:"Atalhos",bookmarks:"Etapas favoritas"};
+let sidebarTab="dictionary";
+function renderSidebar(){
+ const host=$("#sidebar-content"),search=$("#sidebar-search"),title=$("#sidebar-panel-title"),count=$("#sidebar-item-count");
+ if(!host)return;
+ const query=(search?.value||"").toLocaleLowerCase("pt-BR").trim();
+ let entries=sidebarTab==="bookmarks"?extraState.bookmarks.map(i=>({bookmark:i,term:lessons[i]?.title||"Etapa",definition:"Abrir esta etapa do caminho."})).filter(x=>x.bookmark!==undefined):sidebarEntries[sidebarTab].map(x=>({term:x[0],definition:x[1],example:x[2]}));
+ if(query)entries=entries.filter(x=>(x.term+" "+x.definition+" "+(x.example||"")).toLocaleLowerCase("pt-BR").includes(query));
+ if(title)title.textContent=sidebarTitles[sidebarTab];
+ if(count)count.textContent=entries.length+(sidebarTab==="bookmarks"?" etapas":sidebarTab==="shortcuts"?" atalhos":" itens");
+ if(!entries.length){host.innerHTML='<div class="sidebar-empty">'+(sidebarTab==="bookmarks"?"Você ainda não favoritou nenhuma etapa. Use o botão de favorito durante uma aula.":"Nenhum resultado encontrado. Tente outro termo.")+'</div>';return;}
+ host.innerHTML=entries.map(x=>'<article class="dictionary-item" '+(x.bookmark!==undefined?'data-sidebar-open="'+x.bookmark+'"':'')+'><strong>'+escapeHtml(x.term)+'</strong><p>'+escapeHtml(x.definition)+'</p>'+(x.example?'<p><code>'+escapeHtml(x.example)+'</code></p>':'')+'</article>').join("");
+}
+document.addEventListener("click",e=>{
+ const tab=e.target.closest("[data-side-tab]");
+ if(tab){sidebarTab=tab.dataset.sideTab;document.querySelectorAll("[data-side-tab]").forEach(x=>x.classList.toggle("active",x===tab));const search=$("#sidebar-search");if(search)search.value="";renderSidebar();return;}
+ const item=e.target.closest("[data-sidebar-open]");
+ if(item){const index=Number(item.dataset.sidebarOpen);if(index===0||state.completed.includes(index-1))renderLearn(index);return;}
+ if(e.target.closest('[data-action="sidebar-toggle"]')){$("#study-sidebar")?.classList.toggle("collapsed");$("#study-sidebar")?.classList.toggle("mobile-open");return;}
+ if(e.target.closest('[data-action="sidebar-open-mobile"]')){$("#study-sidebar")?.classList.add("mobile-open");return;}
+});
+document.addEventListener("input",e=>{if(e.target.id==="sidebar-search")renderSidebar();});
+const mobileSidebarButton=document.createElement("button");
+mobileSidebarButton.className="sidebar-mobile-open";mobileSidebarButton.dataset.action="sidebar-open-mobile";mobileSidebarButton.textContent="☰ Ferramentas";
+document.querySelector(".topbar")?.prepend(mobileSidebarButton);
+renderSidebar();
