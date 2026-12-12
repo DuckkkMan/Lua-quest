@@ -26,10 +26,9 @@
     <button class="sidebar-tab" data-side-tab="bookmarks"><span>☆</span>Etapas favoritas</button>
   </nav>
   <div class="sidebar-divider"></div>
-  <div class="sidebar-panel-head"><strong id="sidebar-panel-title">Dicionário Lua</strong><span id="sidebar-item-count">0 termos</span></div>
   <label class="sidebar-search"><span>⌕</span><input id="sidebar-search" type="search" placeholder="Buscar termo..." autocomplete="off"></label>
-  <div id="sidebar-content" class="sidebar-content" aria-live="polite"></div>
-  <div class="sidebar-foot"><span class="sidebar-status-dot"></span>Disponível durante as aulas</div>
+  <p class="sidebar-hint">Escolha uma ferramenta. O conteúdo será aberto na área principal.</p>
+  <div class="sidebar-foot"><span class="sidebar-status-dot"></span>Central de estudo</div>
 </aside>
 
 <main class="app">
@@ -56,6 +55,12 @@
       <button id="solution-button" class="solution-button" data-action="solution" hidden>Ver explicação da resposta</button><pre id="solution-box" class="solution-box" hidden></pre>
       <button id="continue-button" class="primary-button continue-button" data-action="next-task" hidden>Continuar →</button>
     </div>
+  </section>
+  <section id="study-tool-view" class="content-view study-tool-view" hidden>
+    <button class="back-button" data-action="path">← Voltar ao caminho</button>
+    <div class="unit-meta"><span>CENTRAL DE ESTUDO</span><span id="study-tool-count">CONSULTA</span></div>
+    <div class="view-heading"><h1 id="study-tool-title">Dicionário Lua</h1><p id="study-tool-description">Consulte conceitos, exemplos e referências rápidas enquanto aprende.</p></div>
+    <div id="study-tool-content" class="study-tool-content" aria-live="polite"></div>
   </section>
 </main>
 </body>
