@@ -97,3 +97,19 @@ kbd{font:9px 'DM Mono',monospace;color:#9299a0;background:#292d31;border:1px sol
  .sidebar-mobile-open{display:inline-flex!important;align-items:center;justify-content:center}
  .study-sidebar{z-index:30}
 }
+
+
+/* Modos da central de estudo ocupam a área principal do curso */
+.study-tool-view{min-height:calc(100vh - 120px)}
+.study-tool-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:24px 0 60px}
+.study-reference{min-width:0;padding:19px 20px;background:linear-gradient(145deg,#1a1d20,#17191c);border:1px solid #30353a;border-radius:13px;transition:border-color .15s,transform .15s}
+.study-reference:hover{border-color:#56664a;transform:translateY(-2px)}
+.study-reference-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.study-reference strong{color:var(--green);font:600 14px "DM Mono",monospace;overflow-wrap:anywhere}
+.study-reference-top span{font:9px "DM Mono",monospace;color:#9aa38f;white-space:nowrap}
+.study-reference p{margin:10px 0 0;color:#c1c6ca;font-size:13px;line-height:1.65}
+.study-reference pre{margin:13px 0 0;padding:12px;overflow:auto;background:#0e1012;border:1px solid #292e32;border-radius:8px;color:#e5e9e1;white-space:pre-wrap;overflow-wrap:anywhere}
+.study-reference code{font:11px/1.65 "DM Mono",monospace}
+.study-tool-empty{grid-column:1/-1;padding:30px;border:1px dashed #3a4045;border-radius:12px;color:var(--muted);text-align:center;line-height:1.7}
+.sidebar-hint{margin:18px 7px;padding:12px 10px;border:1px solid #30353a;border-radius:8px;color:#92999f;font-size:10px;line-height:1.6}
+@media(max-width:700px){.study-tool-content{grid-template-columns:1fr;gap:10px;margin-top:17px}.study-reference{padding:16px}.study-reference p{font-size:12px}}
