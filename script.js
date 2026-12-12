@@ -153,7 +153,7 @@ function renderPath(){
  lessons.forEach((lesson,i)=>{const done=state.completed.includes(i),unlocked=i===0||state.completed.includes(i-1);const status=done?"CONCLUÍDA":unlocked?"DISPONÍVEL":"BLOQUEADA";html+='<div class="path-node"><button class="node-button '+(done?"done":unlocked?"unlocked":"")+'" data-open="'+i+'" '+(!unlocked?"disabled":"")+' aria-label="'+lesson.title+'">'+(done?"✓":unlocked?"★":"·")+'</button><span class="node-badge '+(unlocked?"ready":"")+'">'+status+'</span><div class="node-label"><strong>'+String(i+1).padStart(2,"0")+'. '+lesson.title+'</strong><span>'+lesson.category+' · '+lesson.activities.length+' atividades</span></div></div>';});
  path.innerHTML=html+'<div class="path-end">FIM DO CAMINHO — POR ENQUANTO</div>';progress();
 }
-function show(id){["path-view","learn-view","activity-view"].forEach(x=>$("#"+x).hidden=x!==id);window.scrollTo({top:0,behavior:"smooth"});}
+function show(id){["path-view","learn-view","activity-view","study-tool-view"].forEach(x=>{const el=$("#"+x);if(el)el.hidden=x!==id;});window.scrollTo({top:0,behavior:"smooth"});}
 function escapeHtml(s){return s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");}
 function renderLearn(i){state.current=i;const l=lessons[i];$("#learn-number").textContent="ETAPA "+String(i+1).padStart(2,"0");$("#learn-title").textContent=l.title;$("#learn-intro").textContent=l.intro;$("#learn-content").innerHTML=l.sections.map(s=>'<section><h2>'+s.heading+'</h2><p>'+s.text+'</p>'+(s.code?'<div class="example"><div class="example-head"><span>EXEMPLO EM LUA</span><button class="copy-button" data-copy="'+encodeURIComponent(s.code)+'">Copiar código</button></div><pre>'+escapeHtml(s.code)+'</pre></div>':'')+(s.explain?'<div class="explain-line">'+s.explain+'</div>':'')+'</section>').join("");show("learn-view");}
 function renderTask(){const l=lessons[state.current],t=l.activities[state.task];$("#activity-unit").textContent="ETAPA "+String(state.current+1).padStart(2,"0");$("#activity-title").textContent=l.title;$("#activity-counter").textContent=(state.task+1)+" / "+l.activities.length;$("#activity-progress-fill").style.width=(state.task/l.activities.length*100)+"%";$("#task-type").textContent=t.type;$("#task-prompt").textContent=t.prompt;$("#task-context").textContent=t.context||"";$("#answer-label").textContent=t.label||"SUA RESPOSTA";$("#answer-code").placeholder=t.placeholder||"Escreva sua resposta...";$("#answer-code").value="";$("#hint-box").hidden=true;$("#feedback").hidden=true;$("#solution-button").hidden=true;$("#solution-box").hidden=true;$("#continue-button").hidden=true;show("activity-view");}
@@ -612,7 +612,7 @@ const sidebarEntries = {"dictionary":[["local","Declara uma variável com escopo
 const sidebarTitles = {dictionary:"Dicionário Lua",basics:"Conceitos principais",roblox:"Guia Roblox",shortcuts:"Atalhos",bookmarks:"Etapas favoritas"};
 let sidebarTab = "dictionary";
 function renderSidebar(){
- const host = document.querySelector("#sidebar-content");
+ const host = document.querySelector("#study-tool-content");
  const search = document.querySelector("#sidebar-search");
  if(!host) return;
  const query = (search?.value || "").toLocaleLowerCase("pt-BR").trim();
