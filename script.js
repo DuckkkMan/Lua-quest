@@ -163,7 +163,7 @@ document.addEventListener("click",async e=>{
  const open=e.target.closest("[data-open]");if(open){const i=Number(open.dataset.open);if(i===0||state.completed.includes(i-1))renderLearn(i);return;}
  const copy=e.target.closest("[data-copy]");if(copy){try{await navigator.clipboard.writeText(decodeURIComponent(copy.dataset.copy));copy.textContent="Copiado!";}catch{copy.textContent="Copie manualmente";}return;}
  const action=e.target.closest("[data-action]")?.dataset.action;if(!action)return;
- if(action==="home"||action==="path")show("path-view");
+ if(action==="home"||action==="path"){show("path-view");const search=document.querySelector("#sidebar-search");if(search)search.value="";document.querySelector("#study-sidebar")?.classList.remove("mobile-open");}
  if(action==="reset"&&confirm("Apagar todo o progresso e reiniciar o caminho?")){state.completed=[];state.current=0;state.task=0;localStorage.removeItem("lua-path-completed");renderPath();show("path-view");}
  if(action==="to-activities"){state.task=0;renderTask();}
  if(action==="back-learn")renderLearn(state.current);
