@@ -113,3 +113,41 @@ kbd{font:9px 'DM Mono',monospace;color:#9299a0;background:#292d31;border:1px sol
 .study-tool-empty{grid-column:1/-1;padding:30px;border:1px dashed #3a4045;border-radius:12px;color:var(--muted);text-align:center;line-height:1.7}
 .sidebar-hint{margin:18px 7px;padding:12px 10px;border:1px solid #30353a;border-radius:8px;color:#92999f;font-size:10px;line-height:1.6}
 @media(max-width:700px){.study-tool-content{grid-template-columns:1fr;gap:10px;margin-top:17px}.study-reference{padding:16px}.study-reference p{font-size:12px}}
+
+
+/* Correção dos temas: nenhum componente de destaque fica preso ao verde. */
+:root{
+ --accent-ink:#17200e;
+ --accent-panel:#1e2819;
+ --accent-text:#c3d4b2;
+ --accent-feedback:#23321b;
+ --accent-feedback-text:#c9f39d;
+ --accent-code-text:#dcebd0;
+}
+:root[data-accent="blue"]{
+ --accent-ink:#102331;
+ --accent-panel:#172b38;
+ --accent-text:#c1dfef;
+ --accent-feedback:#183347;
+ --accent-feedback-text:#b8e2ff;
+ --accent-code-text:#d7efff;
+}
+:root[data-accent="purple"]{
+ --accent-ink:#241832;
+ --accent-panel:#2a2038;
+ --accent-text:#dfd0f2;
+ --accent-feedback:#332342;
+ --accent-feedback-text:#e1c8ff;
+ --accent-code-text:#eadfff;
+}
+.brand-mark,.primary-button,.node-button.unlocked{color:var(--accent-ink)}
+.node-button.unlocked{box-shadow:0 7px 0 var(--green2),0 0 0 7px #1a1c1f}
+.node-button.done{background:var(--green2);color:var(--accent-ink);box-shadow:0 7px 0 var(--green-dark),0 0 0 7px #1a1c1f}
+.explain-line{background:var(--accent-panel);border-left-color:var(--green2);color:var(--accent-text)}
+.sidebar-tab.active{background:var(--green-dark);border-color:var(--green2);color:var(--green)}
+.sidebar-tab.active span{color:var(--green)}
+.hint-box{background:var(--accent-panel);color:var(--accent-text)}
+.feedback.success{background:var(--accent-feedback);color:var(--accent-feedback-text)}
+.example pre,.solution-box,#answer-code{color:var(--accent-code-text)}
+.study-reference strong{color:var(--green)}
+.study-reference:hover{border-color:var(--green2)}
