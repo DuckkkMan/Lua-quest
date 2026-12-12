@@ -618,18 +618,24 @@ function renderSidebar(activate=true){
  const query = (search?.value || "").toLocaleLowerCase("pt-BR").trim();
  let entries = sidebarTab === "bookmarks"
   ? (extraState.bookmarks || []).map(i=>({bookmark:i,term:lessons[i]?.title || "Etapa",definition:"Abrir esta etapa do caminho."}))
-  : sidebarEntries[sidebarTab].map(x=>({term:x[0],definition:x[1],example:x[2]}));
+  : (sidebarEntries[sidebarTab] || []).map(x=>({term:x[0],definition:x[1],example:x[2]}));
  if(query) entries=entries.filter(x=>(x.term+" "+x.definition+" "+(x.example||"")).toLocaleLowerCase("pt-BR").includes(query));
- const title=document.querySelector("#sidebar-panel-title");
- const count=document.querySelector("#sidebar-item-count");
- if(title) title.textContent=sidebarTitles[sidebarTab];
+ const title=document.querySelector("#study-tool-title");
+ const count=document.querySelector("#study-tool-count");
+ const description=document.querySelector("#study-tool-description");
+ if(title) title.textContent=sidebarTitles[sidebarTab] || "Central de estudo";
  if(count) count.textContent=entries.length+(sidebarTab==="bookmarks"?" etapas":sidebarTab==="shortcuts"?" atalhos":" itens");
- if(!entries.length){host.innerHTML='<div class="sidebar-empty">'+(sidebarTab==="bookmarks"?"Você ainda não favoritou nenhuma etapa.":"Nenhum resultado encontrado. Tente outro termo.")+'</div>';return;}
- host.innerHTML=entries.map(x=>'<article class="dictionary-item" '+(x.bookmark!==undefined?'data-sidebar-open="'+x.bookmark+'"':'')+'><strong>'+escapeHtml(x.term)+'</strong><p>'+escapeHtml(x.definition)+'</p>'+(x.example?'<p><code>'+escapeHtml(x.example)+'</code></p>':'')+'</article>').join("");
+ if(description) description.textContent=sidebarTab==="bookmarks"?"Acesse rapidamente as etapas que você marcou como favoritas.":sidebarTab==="shortcuts"?"Comandos úteis para navegar e escrever código no Lua Quest.":"Explore definições curtas e exemplos práticos. Use a busca na barra lateral para encontrar um assunto.";
+ if(!entries.length){
+  host.innerHTML='<div class="study-tool-empty">'+(sidebarTab==="bookmarks"?"Você ainda não favoritou nenhuma etapa.":"Nenhum resultado encontrado. Tente outro termo.")+'</div>';
+ }else{
+  host.innerHTML=entries.map(x=>'<article class="study-reference" '+(x.bookmark!==undefined?'data-sidebar-open="'+x.bookmark+'"':'')+'><div class="study-reference-top"><strong>'+escapeHtml(x.term)+'</strong>'+(x.bookmark!==undefined?'<span>ABRIR ETAPA →</span>':'')+'</div><p>'+escapeHtml(x.definition)+'</p>'+(x.example?'<pre><code>'+escapeHtml(x.example)+'</code></pre>':'')+'</article>').join("");
+ }
+ if(activate) show("study-tool-view");
 }
 document.addEventListener("click",e=>{
  const tab=e.target.closest("[data-side-tab]");
- if(tab){sidebarTab=tab.dataset.sideTab;document.querySelectorAll("[data-side-tab]").forEach(x=>x.classList.toggle("active",x===tab));const search=document.querySelector("#sidebar-search");if(search)search.value="";renderSidebar();return;}
+ if(tab){sidebarTab=tab.dataset.sideTab;document.querySelectorAll("[data-side-tab]").forEach(x=>x.classList.toggle("active",x===tab));const search=document.querySelector("#sidebar-search");if(search)search.value="";renderSidebar(true);return;}
  const item=e.target.closest("[data-sidebar-open]");
  if(item){const index=Number(item.dataset.sidebarOpen);if(index===0||state.completed.includes(index-1))renderLearn(index);return;}
  if(e.target.closest('[data-action="sidebar-toggle"]')){
@@ -640,7 +646,7 @@ document.addEventListener("click",e=>{
  }
  if(e.target.closest('[data-action="sidebar-open-mobile"]')){document.querySelector("#study-sidebar")?.classList.add("mobile-open");return;}
 });
-document.addEventListener("input",e=>{if(e.target.id==="sidebar-search")renderSidebar();});
+document.addEventListener("input",e=>{if(e.target.id==="sidebar-search")renderSidebar(true);});
 const mobileSidebarButton=document.createElement("button");
 mobileSidebarButton.className="sidebar-mobile-open";
 mobileSidebarButton.dataset.action="sidebar-open-mobile";
